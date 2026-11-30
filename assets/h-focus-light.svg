@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" role="img" aria-label="What I Work On">
+<title>What I Work On</title>
+<style>
+@font-face{font-family:'PS6';src:url(data:font/woff2;base64,d09GMgABAAAAAAPEAAwAAAAABxwAAAN2AAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgAHwKhSiEMQE2AiQDMAsaAAQgBYMSByAbuAXIHgXuntA0Eya8YkEMLiOWEf/8fTrn/pdls9UarvCyabkUqlC4giEvaFIt1arF5xN5+S/J7hapsWSJdDalfeoXeZdO5vW3/wFqs/7P5fSuuZ+PKRxpIv9Ha9GBNTceNTZpls3lbbBAep4HGki2LTkoQobQ1sOHiDSLiL5dLWDOgxfijk3KgikO0AGRTk2LynQ4Vvf4wIuJcro50rg2VJB54EJ9sgpes/IOnySxdKI36t/3/Mam4gYOuprb/12oaq1kJyBA3ZJXAQccUGAAaxQCrHHUgS0bFB6+eKlylavTqFWHro4eq+Vb9h8XnXHUHttssckG6yNAsHT9HqzAF+QGAA0AQZKXkPJmY2Npb+NIOyTASaUcc+6ryyXjT58uFh8/dnr0aE72qwVvNl949Mhp3GKwyLwgL6uELi79XC+H0jUEzTEnjpBjYa32DRyLsH+RqJpT4x18Krk0jj+lLXOQhyJz6bz8L3/NH5/HhClFv7wuMBgtrLGDtA0TlDlBvwRW3Lt4aekSpOPdhaW7amsKSHVF5a7Ckl01tSW6MmKoNMi/nmX960oDIyPLAoF4ofqyoEhEnC/durh34ufcz924fGndgOey55Zpt0E38D+Y8Q5jbESR4WzqsnI5fV+JTwTbEctMZJ/Wy+JipDJZtEQe5+MjT2BkGekZcb64bCgPCGhINC75MNFscAjDMj5Lb5dWd08eiOXLX77iw70XP5/74/jPHi8M/UNtUycql4ync+R++Gw6ysaNZ2cnjI+zaWkNBPTEpPEJNl3Sz4hl8f6pGVlhYWlZqakpeA98Wc0xBK1IGCY82WFJuZSDD+csPA7wo3vyTh6hmU5mfnl+qBOAgBae9qJsU6l12D9TivoI33sO3gV+fXXzcOr/1Od6iwkSELh/OwIe7kC5wLPzF3+QLYyDLUQN2NY+CGotjBUHo6hHIMyapZmCKwIsibZfT/LCA0cATBSgEM0McAbUQODbZSBZuWWgRLhXy4kNXOaxOo+HHxfEaNWmX4d6tep04fOhbxRfliOrXWkTUKL1WnRanM1t1aBaZaGidYujzrs6Ipd8y7YubTqF0NGpVc/Tu1XQqtSqmc7baxR5tBZVOvTTnWmsOPu7ZarWrB6jVZMqGarV6takXId4WVipQvGXbPERP1p6en4qBDF0a5Y1IUq11p8PAA==) format('woff2');}
+.bar{animation:grow 3s ease-in-out infinite alternate}@keyframes grow{from{opacity:.55}to{opacity:1}}
+</style>
+<defs></defs>
+<rect class="bar" x="0" y="20" width="6" height="40" rx="3" fill="#4F46E5"/>
+<text x="26" y="54" font-family="PS6" font-size="38" fill="#1F2328" text-anchor="start" >What I Work On</text>
+<line x1="349.882" y1="41" x2="1200" y2="41" stroke="#D0D7DE" stroke-width="1.5"/>
+</svg>

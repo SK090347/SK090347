@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" role="img" aria-label="Let's Connect">
+<title>Let's Connect</title>
+<style>
+@font-face{font-family:'PS6';src:url(data:font/woff2;base64,d09GMgABAAAAAAPsAAwAAAAABwQAAAOeAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgAGwKhSiERAE2AiQDLAsYAAQgBYMSByAbtwUAHoVxmxNSak7jaatuK3YsRPD8vW9z7rtppQCHStNaqQNH4wEJxQJeQJKtYLu01Gz/8e+mB6mHTjVAxTQsr/UES0UE1czVIfNP/1z/A4TXnv7e6fuf1mzg2KKRJjTG1Cjcg7oo0MDirPvYwrFBF2GgnQeAQW0yBtWCEhx+pwbUxQLVes0hmEfVKgiRoSTAqGclwQonnfeY02COgY5hPGRRLk6F9RBIujcBrBXFIaRFtdEVJoP76SvriIa7QDDmGf/3684aoQFAQJpOtwAMCkBCgVaYQKsA20CzcTDJoGgy1br00DCWRGdGGT6B++quq/bbZ5vNCQysRqA9Mn4HiGmgJROIK5DmHSL3l8/sDJ7UGB7f4lCFsV95Hl/hU4ed94ct//gRvD6fpODT8Y8fu/1+QR0OtWU1HLr7dQS8VLBum/rfKdqn+Tg86wP2sWYT8c8HwuriLracs8tqPPO4D/V4Uxme5wP+6hZALsG3vaq5IeCeo8e4/QXA1fQz6lEuLM5vEnqP4bg9J8Cqo8YD96/6NAf/0Cb6AJK35v17G7tNZyySgX06NjW3sDUnow9RGf2tOYW5bJpun2TwtNnczf2X5n198Hb0p0Z/fSUQF5TXgZi+xb1TmrdcWBpXQLEMTbEF6ulVW6Y0LBnoZRyI8rJQlrIfqipkWbUEuWUqvaS3i3EjxKlZinNRCtopm+eUr40OrCrJzkBFFviSanNqqZVpZCnKzSMRmbYybiV1gY3JgL8hHlTOqdWVHIcYhkOV8UNVc/ORPNJGRkRXZNIKVUEBo6LpWlUBfAwZSilSSlYVD8TGvJk+c/DOj9q5OaU5SRlVnfGyLlNnoHIxERQ7vmL6LOfp2zVzc8iglMdvGkfCr8uiWU9Eqbn+3EmcNJDLVi1zGgAgkKP81rorrm1swZ8QrPgJwPeDxx4B8CM9eSlML/1Lr7A5QIUEgj8hXACBmDT8Gz2kJn7jF4BXiCzASLwAKjWCOA2snk3xLm6QJLHoWAjTCVBjpsPlSb8gnANAhV2YyFV4BBjaMGi/Nqn3oi3MeTuaOW2Z6qg/rdxgTCOjoWWjN6BPPyNCmpQ1Q1CpUI+PIUu1Bowy3K16GoN6dGWJlTIx6qehZ3wx1ZYZaRnkSZasz4CJm3RK0kVjRLKe6aWZ843qpmeT3G98bP+MUk/+NzaApDGsm0KPPibDOuhVUEFo+YjDym3JkCRFigydcijD8k0nxjDOXGmlAQA=) format('woff2');}
+.bar{animation:grow 3s ease-in-out infinite alternate}@keyframes grow{from{opacity:.55}to{opacity:1}}
+</style>
+<defs></defs>
+<rect class="bar" x="0" y="20" width="6" height="40" rx="3" fill="#818CF8"/>
+<text x="26" y="54" font-family="PS6" font-size="38" fill="#E6EDF3" text-anchor="start" >Let's Connect</text>
+<line x1="309.526" y1="41" x2="1200" y2="41" stroke="#30363D" stroke-width="1.5"/>
+</svg>

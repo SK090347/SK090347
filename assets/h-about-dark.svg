@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" role="img" aria-label="About Me">
+<title>About Me</title>
+<style>
+@font-face{font-family:'PS6';src:url(data:font/woff2;base64,d09GMgABAAAAAAOoAAwAAAAABmAAAANbAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgAGQKhBiDSwE2AiQDJAsUAAQgBYMSByAbLgVRVC9uCL4ssA2RDNc/xKibIrp7RjGKepQuDsNXmpwGncdP3+w6HuDX8f25d+ZpZgV0AWkr4MYohySmjYL/HxqX92ASfe/RbutMgPtKWIhLhoey/gcIr90ACLbB8rESNXUJyf7/e6cX/2xskOcfONJExtg6xrZPnagT0qJPPW9NkCygEg4k+HdrDYkuCZPxGy8b0s3NBWRqEUD06DVgBLwU/hfAWrRigGKNtBnP7UAQYCrfjBCkybRYAkPc2BVA/6YwiSUM6OIi04H72/qO6DXYu3oGU85/e8xIu2M/IEBsEU+hHjQiElSCElAJ2hBAOSQo1BOWqU6jboP/S2Dgu27ZY5cdthQYVeISFQA5duIFIAUQBfGE0FeclK5YrlpRuYBZebqCrDqvzIrGjVmUEpMxWVkkFmjByQ9u5JuuXbP86tVs4/U2Mk58dP16tvHqVX2uJ403boQv1ewWodE5TV8PK27MBkft4bF6157M3zluvHWuAHrJvZaPjzOH81w+JFnIB1CelxLDscJkksflq+aFpPDxKq0Xtvy21+e3Dv+vYcMAHR87vvny8Uszn34ubxzfea/wOJ43TGrvT/TF4ExhIZzrSyQCFabbwRt/m/NGmvWBcqUCKlQpi+XSR41CCZVPtoLe0Vn/VMSRJYK7zMHLTfU5U/H4bGFRbHYylpc9EYlO5O4oC9K7OG3xwDB47bJeydnCwrTZ2V45OaY3vcLMmJ3rlSsfhTJlyp6dV+Dz5RRkZ2fZ24EXlap1va5DJRfHebdZcHVzw+J+MLi5ZrPXfpHKGq53uNrSYhvmbuG42xOOQ7MjAAFpKFzWIzVMzvetOElews19hy/Bi45t16v+/4+kU3yKIhEEttGfzCMCeybEnrxo+Ir3xCtqJKv0jEd6xlbiuJQkrFY9btMFAiUaQoIgqgOLGQCgyDgoIS3BHhQK6tlDURnnUaKT3/GUogJZKLNZoXqhmohuPUb1adWsxQARC9OYEClIoDEkB7f2aNWl/x7t061No/rJxrBBA1oyVx9zqQodA21VPw8jo2atcPWgOgb1unUyZp9q0m1QlwZ9RhlXTlb/4XfL16hTK6hbhwZ5GjUb1KFWn5QCcdm8RAVGusbGwMTEpo6L5KvQrg+hOF3/rw4A) format('woff2');}
+.bar{animation:grow 3s ease-in-out infinite alternate}@keyframes grow{from{opacity:.55}to{opacity:1}}
+</style>
+<defs></defs>
+<rect class="bar" x="0" y="20" width="6" height="40" rx="3" fill="#818CF8"/>
+<text x="26" y="54" font-family="PS6" font-size="38" fill="#E6EDF3" text-anchor="start" >About Me</text>
+<line x1="235.73" y1="41" x2="1200" y2="41" stroke="#30363D" stroke-width="1.5"/>
+</svg>

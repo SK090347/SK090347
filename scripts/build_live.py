@@ -1,14 +1,13 @@
 """Builds the live telemetry SVGs from the GitHub GraphQL API (run daily by Actions).
    python scripts/build_live.py <out_dir>      (needs GH_TOKEN / gh auth)
-Outputs: model-card.svg (stats + language weights), neural-activity.svg (contribution grid)."""
+Outputs: overview-{dark,light}.svg and activity-{dark,light}.svg."""
 import json, os, subprocess, sys, datetime as dt
 from collections import Counter
 from svgkit import Svg
-from fontkit import PALETTE as P, width
+from fontkit import THEMES, width
 
 USER = os.environ.get("PROFILE_USER", "SK090347")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
-GRAD = [P["cyan"], P["violet"], P["pink"]]
 
 Q = """query($login:String!){ user(login:$login){
   name createdAt followers{totalCount}
@@ -24,13 +23,6 @@ def fetch():
                          check=True, capture_output=True, text=True).stdout
     return json.loads(out)["data"]["user"]
 
-def lerp(a, b, t):
-    a = [int(a[i:i+2], 16) for i in (1, 3, 5)]; b = [int(b[i:i+2], 16) for i in (1, 3, 5)]
-    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
-
-def ramp(t):
-    return lerp(P["cyan"], P["violet"], t * 2) if t < .5 else lerp(P["violet"], P["pink"], (t - .5) * 2)
-
 def streaks(days):
     counts = [d["contributionCount"] for d in days]
     longest = cur = 0
@@ -38,130 +30,115 @@ def streaks(days):
         cur = cur + 1 if c else 0
         longest = max(longest, cur)
     i = len(counts) - 1
-    if i >= 0 and counts[i] == 0: i -= 1          # today not over yet
+    if i >= 0 and counts[i] == 0: i -= 1          # today is not over yet
     current = 0
     while i >= 0 and counts[i] > 0:
         current += 1; i -= 1
     return current, longest
 
-def frame(s, W, H, title, sub):
-    s.raw(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{P["bg1"]}" stroke="{P["border"]}"/>')
-    s.text(28, 42, title, "UB5", 17, P["text"], extra='letter-spacing="1"')
-    s.text(W - 28, 41, sub, "JB4", 11, P["dim"], "end")
+def card_bg(s, W, H, T):
+    s.raw(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="{T["card"]}" stroke="{T["border"]}" stroke-width="1.5"/>')
 
-def model_card(u, days):
-    W, H = 1200, 330
-    s = Svg(W, H, f"{USER} model card: GitHub stats and language weights")
-    s.defs.append('<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="%s"/><stop offset=".5" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>' % tuple(GRAD))
-    s.css.append(".pulse{animation:p 2s ease-in-out infinite}@keyframes p{50%{opacity:.3}}")
-    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    frame(s, W, H, "MODEL CARD", f"updated {today} UTC · auto-generated")
-    s.raw(f'<circle class="pulse" cx="{28+width("MODEL CARD","UB5",17)+26}" cy="36" r="4" fill="{P["green"]}"/>')
-    repos = [r for r in u["repositories"]["nodes"]]
+def overview(t, u, days):
+    T = THEMES[t]; W, H = 1200, 430
+    repos = u["repositories"]["nodes"]
     cc = u["contributionsCollection"]; cal = cc["contributionCalendar"]
     cur, longest = streaks(days)
-    stars = sum(r["stargazerCount"] for r in repos)
-    wd = Counter()
-    for d in days: wd[d["weekday"]] += d["contributionCount"]
-    busiest = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][max(wd, key=wd.get)] if wd and max(wd.values()) else "—"
-    rows = [
-        ("model", f"{USER}/sumit-kumar-ta"),
-        ("architecture", "AI/ML student × full-stack builder"),
-        ("public repos", str(u["repositories"]["totalCount"])),
-        ("contributions · 1y", f'{cal["totalContributions"]:,}'),
-        ("commits · 1y", f'{cc["totalCommitContributions"]:,}'),
-        ("streak", f"{cur} days now · best {longest}"),
-        ("busiest day", busiest),
-        ("stars · followers", f'{stars} · {u["followers"]["totalCount"]}'),
-    ]
-    y = 84
-    for k, v in rows:
-        s.text(28, y, k, "JB4", 13, P["muted"])
-        s.text(210, y, v, "JB7", 13, P["text"])
-        y += 29
-    s.raw(f'<line x1="600" y1="66" x2="600" y2="{H-26}" stroke="{P["border"]}"/>')
-    # language weights
+    tiles = [(f'{cal["totalContributions"]:,}', "Contributions", "past 12 months"),
+             (f'{cc["totalCommitContributions"]:,}', "Commits", "past 12 months"),
+             (f"{cur}", "Current Streak", "days"),
+             (f"{longest}", "Longest Streak", "days")]
+    s = Svg(W, H, "GitHub overview: " + "; ".join(f"{b}: {a} {c}" for a, b, c in tiles))
+    s.css.append(".up{animation:up 1s ease-out}@keyframes up{from{transform:translateY(6px)}}")
+    card_bg(s, W, H, T)
+    tw = (W - 96) / 4
+    for i, (num, lab, sub) in enumerate(tiles):
+        x = 48 + i * tw
+        if i: s.raw(f'<line x1="{x}" y1="48" x2="{x}" y2="168" stroke="{T["border"]}"/>')
+        cx = x + tw / 2
+        s.text(cx, 108, num, "PS6", 52, T["accent"] if i == 0 else T["text"], "middle", cls="up")
+        s.text(cx, 142, lab, "IN6", 19, T["text"], "middle")
+        s.text(cx, 166, sub, "IN4", 16, T["muted"], "middle")
+    s.raw(f'<line x1="48" y1="204" x2="{W-48}" y2="204" stroke="{T["border"]}"/>')
     sizes, colors = Counter(), {}
     for r in repos:
         for e in r["languages"]["edges"]:
-            sizes[e["node"]["name"]] += e["size"]; colors[e["node"]["name"]] = e["node"]["color"] or P["muted"]
+            sizes[e["node"]["name"]] += e["size"]; colors[e["node"]["name"]] = e["node"]["color"] or T["muted"]
     total = sum(sizes.values()) or 1
-    top = sizes.most_common(7)
-    s.text(628, 84, "language weights  (bytes across public repos)", "JB4", 13, P["muted"])
-    # stacked bar
-    x, bw = 628, 544
-    s.defs.append(f'<clipPath id="sb"><rect x="628" y="100" width="{bw}" height="14" rx="7"/></clipPath>')
+    top = sizes.most_common(6)
+    s.text(48, 252, "Top Languages", "PS6", 22, T["text"])
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%d %b %Y")
+    s.text(W - 48, 252, f'{u["repositories"]["totalCount"]} public repositories · updated {stamp}', "IN4", 16, T["muted"], "end")
+    bx, bw = 48, W - 96
+    s.defs.append(f'<clipPath id="sb"><rect x="{bx}" y="274" width="{bw}" height="12" rx="6"/></clipPath>')
+    s.raw(f'<rect x="{bx}" y="274" width="{bw}" height="12" rx="6" fill="{T["track"]}"/>')
+    shown = sum(v for _, v in top) or 1
     s.raw('<g clip-path="url(#sb)">')
-    shown = sum(v for _, v in top)
+    x = bx
     for name, v in top:
         w = bw * v / shown
-        s.raw(f'<rect x="{x:.1f}" y="100" width="{w+.5:.1f}" height="14" fill="{colors[name]}"/>'); x += w
+        s.raw(f'<rect x="{x:.1f}" y="274" width="{w+.6:.1f}" height="12" fill="{colors[name]}"/>'); x += w + 0
     s.raw('</g>')
     if not top:
-        s.raw(f'<rect x="628" y="100" width="{bw}" height="14" rx="7" fill="#151d38"/>')
-        s.text(628, 150, "weights initialising… new public repos incoming", "JB4", 13, P["dim"])
-    y = 148
+        s.text(48, 330, "Language data appears as new public repositories are published.", "IN4", 18, T["muted"])
     for i, (name, v) in enumerate(top):
-        cx = 628 + (i % 2) * 280; cy = y + (i // 2) * 34
-        pct = 100 * v / total
-        s.raw(f'<circle cx="{cx+6}" cy="{cy-5}" r="6" fill="{colors[name]}"/>')
-        s.text(cx + 22, cy, name, "JB7", 13, P["text"])
-        s.text(cx + 250, cy, f"w = {pct:.1f}%", "JB4", 13, P["muted"], "end")
-    os.makedirs(OUT, exist_ok=True)
-    open(os.path.join(OUT, "model-card.svg"), "w").write(s.render())
+        cx = 48 + (i % 3) * (bw / 3); cy = 334 + (i // 3) * 44
+        s.raw(f'<circle cx="{cx+7}" cy="{cy-6}" r="7" fill="{colors[name]}"/>')
+        s.text(cx + 24, cy, name, "IN5", 19, T["text"])
+        s.text(cx + 24 + width(name, "IN5", 19) + 10, cy, f"{100*v/total:.1f}%", "IN4", 18, T["muted"])
+    with open(os.path.join(OUT, f"overview-{t}.svg"), "w") as f: f.write(s.render())
 
-def activity(days, total):
-    # align by weekday properly
-    cols = []
-    col = [None] * 7
+def activity(t, days, total):
+    T = THEMES[t]
+    cols, col = [], [None] * 7
     for d in days:
         col[d["weekday"]] = d
-        if d["weekday"] == 6:
-            cols.append(col); col = [None] * 7
+        if d["weekday"] == 6: cols.append(col); col = [None] * 7
     if any(col): cols.append(col)
-    W, cell, x0, y0 = 1200, 20, 58, 88
-    H = y0 + cell * 7 + 62
-    s = Svg(W, H, f"{USER} contribution activity rendered as a neural activation map")
-    s.css.append(".n{animation:fire 4s ease-in-out infinite}@keyframes fire{0%,100%{opacity:1}50%{opacity:.35}}")
-    s.defs.append('<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.2"/></filter>')
-    frame(s, W, H, "NEURAL ACTIVITY", f"{total:,} activations in the last year")
-    mx = max([d["contributionCount"] for d in days] + [1])
     cols = cols[-53:]
-    step = (W - x0 - 30) / len(cols)
-    for ci, col in enumerate(cols):
-        for r, d in enumerate(col):
+    W = 1200; x0, y0 = 92, 118; step = (W - x0 - 48) / len(cols); cell = step - 4
+    H = int(y0 + 7 * step + 70)
+    s = Svg(W, H, f"Contribution activity: {total} contributions in the last year")
+    s.css.append(".today{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.4}}")
+    card_bg(s, W, H, T)
+    s.text(48, 62, "Contribution Activity", "PS6", 24, T["text"])
+    s.text(W - 48, 62, f"{total:,} contributions in the last year", "IN4", 17, T["muted"], "end")
+    mx = max([d["contributionCount"] for d in days] + [1])
+    def lvl(c):
+        if c == 0: return 0
+        r = c / mx
+        return 1 if r <= .25 else 2 if r <= .5 else 3 if r <= .75 else 4
+    last_day = days[-1]["date"] if days else ""
+    for ci, cl in enumerate(cols):
+        for r, d in enumerate(cl):
             if not d: continue
-            cx = x0 + ci * step + step / 2; cy = y0 + r * cell
-            c = d["contributionCount"]
-            if c == 0:
-                s.raw(f'<circle cx="{cx:.1f}" cy="{cy}" r="2" fill="#1C2747"/>'); continue
-            t = min(1, (c / mx) ** .6)
-            col_ = ramp(t); rad = 3.2 + 4.2 * t
-            dl = (ci * .06) % 4
-            s.raw(f'<g class="n" style="animation-delay:{dl:.2f}s"><circle cx="{cx:.1f}" cy="{cy}" r="{rad+2:.1f}" fill="{col_}" opacity=".45" filter="url(#glow)"/>'
-                  f'<circle cx="{cx:.1f}" cy="{cy}" r="{rad:.1f}" fill="{col_}"/></g>')
+            x = x0 + ci * step; y = y0 + r * step
+            cls = ' class="today"' if d["date"] == last_day else ""
+            s.raw(f'<rect{cls} x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" fill="{T["heat"][lvl(d["contributionCount"])]}"/>')
     for r, lab in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        s.text(26, y0 + r * cell + 4, lab, "JB4", 10, P["dim"])
-    # month labels
+        s.text(48, y0 + r * step + cell - 3, lab, "IN4", 14, T["muted"])
     last, last_ci = None, -9
-    for ci, col in enumerate(cols):
-        d = next((x for x in col if x), None)
+    for ci, cl in enumerate(cols):
+        d = next((x for x in cl if x), None)
         if not d: continue
         m = d["date"][5:7]
-        if m != last and ci - last_ci >= 3 and ci < len(cols) - 2 and col[0]:
-            s.text(x0 + ci * step + 2, y0 - 16, dt.date(2000, int(m), 1).strftime("%b"), "JB4", 10, P["dim"])
+        if m != last and ci - last_ci >= 3 and ci < len(cols) - 2 and cl[0]:
+            s.text(x0 + ci * step, y0 - 14, dt.date(2000, int(m), 1).strftime("%b"), "IN4", 14, T["muted"])
             last, last_ci = m, ci
-    ly = H - 24
-    s.text(28, ly, "idle", "JB4", 11, P["dim"])
-    for i, t in enumerate([0, .25, .5, .75, 1]):
-        s.raw(f'<circle cx="{70+i*20}" cy="{ly-4}" r="{2 if t==0 else 3.2+4.2*t:.1f}" fill="{"#1C2747" if t==0 else ramp(t)}"/>')
-    s.text(176, ly, "firing", "JB4", 11, P["dim"])
-    s.text(W - 28, ly, "each neuron = one day of commits, PRs, issues & reviews", "JB4", 11, P["dim"], "end")
-    open(os.path.join(OUT, "neural-activity.svg"), "w").write(s.render())
+    ly = H - 30
+    mw = width("More", "IN4", 14)
+    sx = W - 48 - mw - 10 - 5 * (cell + 5)
+    s.text(sx - 10, ly, "Less", "IN4", 14, T["muted"], "end")
+    for i in range(5):
+        s.raw(f'<rect x="{sx + i*(cell+5):.1f}" y="{ly-cell+3:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="3.5" fill="{T["heat"][i]}"/>')
+    s.text(W - 48, ly, "More", "IN4", 14, T["muted"], "end")
+    with open(os.path.join(OUT, f"activity-{t}.svg"), "w") as f: f.write(s.render())
 
 if __name__ == "__main__":
     u = fetch()
     days = [d for w in u["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
-    model_card(u, days)
-    activity(days, u["contributionsCollection"]["contributionCalendar"]["totalContributions"])
+    os.makedirs(OUT, exist_ok=True)
+    for t in THEMES:
+        overview(t, u, days)
+        activity(t, days, u["contributionsCollection"]["contributionCalendar"]["totalContributions"])
     print("ok", OUT)

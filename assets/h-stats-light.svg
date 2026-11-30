@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" role="img" aria-label="GitHub Stats">
+<title>GitHub Stats</title>
+<style>
+@font-face{font-family:'PS6';src:url(data:font/woff2;base64,d09GMgABAAAAAAREAAwAAAAAB4QAAAP3AAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgAFwKhjiFMgE2AiQDLAsYAAQgBYMSByAbFQZRFLEl+Hlgus1ID2GwOVezkL1Vu3ho16vpQYijfw/+C57HNX3/J6XkehsrurZyJNzcWCMJh/Yq1wkzXT2jADWjmiK3/nye9ToQy7BIUzG/HYGZWVunEU67J5FIPO/TEA0nPMBxqUYFlfQ/QHjt+b+mXtQyMFL4SCfSRX84sAr7dO9oIxvPoiwbB1qmE5rpZTKNPdZORYpLh3m7GgFOkxSCrze3FPxYQEUAMHM7Jc/CqNO2gJUiSBPMg9LPrgWtxBt6RQ0MFcmGTa7IUtqF+k8G/vQCeAWR+Z3wX9bavM4FEIC++hyAiBdQYEA9TwLqeekHhNJUUiRTiWZd5o8QyVCiSZe5wz112zkn7E9ACb39GgEBpEEOAIBFo/LgionhCRR11YsHXm11Dcs3Zlxp6pR4+sxvzo4GCLKcKlfNYeZcirMXs6aHF3oFmEBdwmvWnNX1eX98vNuoFF+c9M7AawWcGHGlIeLnxz3T02fEU6fuJpV3SKB1sv11x8vM0tyFPIA+l+vNdDKN96k3NMKhUWodJh5ywzYg8Rfm8DDy1EVsH5BHLkLeY7kZk7rqsve4KzBOfIbAWd8pb7zGsx4rZkR9W1qiMNobDLoOd7q+o8nAFbaVhub871myJDizZumu7Oq2M9W1pzs6as+Us1oXXJ8j7ICNj59sI2lyW3y1VDoVfvvMU7vqQg9QTYx6BZZasSHZFVmKWfOR3VbDM5m9Gzp96o5E7lCR/kSSuz3FFVmG2wo4o6mBN+aBsButnpOWYa9V3y/YTm0vulDP2tPnZKA1ZXcZPNOF4TgnIzJZlshGOIbb9Zka+AVbbctwN6BVZWVozZyMIcswDwq2fd7mpTuJTCTDMYQRWSzPQpjL7ypdV0t7T4hEEiKT8VPcHLWNgim/HsZeIt7u6CKJ0fjE7pef8lONnFGpzWmmXS3zm71LNgh9SGxrfNKyGy/yehTIh/lCCsG3B0HSJSG3oPL2tUA0F23evnnZXCggqe3pZ8sJDdeiN3Znp21TIy7dZObSkZoGAATYJOu3CsbZUOtP2tN8AnB57vI+wIema4P4+dOPntUAKQpAcGqpBYkhhB/E8j7f8AUYFGoYeqoJTV0AUb5/WmLQlwg86yC+9oOTAHgdS65XLXzAEgAAUiZ4ks4AZQDLKiJnrCq0YzW6jXEtak1wCc9LihKHC2/AYnN06dBpHiEWE4BQaQNtixbCpQO69JvLrXPwurVpcQ7jzDdPJ94cLEoMBPMMmK1mKiodusDh8zVTasHro2qBdvzdW79WcyymWslP7gBKtI34xbogvF6tirXpMF+vJnNkKZWugIUwetA5WkoMhlYzIxMW2BVZT8pZZbEA) format('woff2');}
+.bar{animation:grow 3s ease-in-out infinite alternate}@keyframes grow{from{opacity:.55}to{opacity:1}}
+</style>
+<defs></defs>
+<rect class="bar" x="0" y="20" width="6" height="40" rx="3" fill="#4F46E5"/>
+<text x="26" y="54" font-family="PS6" font-size="38" fill="#1F2328" text-anchor="start" >GitHub Stats</text>
+<line x1="292.76800000000003" y1="41" x2="1200" y2="41" stroke="#D0D7DE" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" role="img" aria-label="Currently Learning">
+<title>Currently Learning</title>
+<style>
+@font-face{font-family:'PS6';src:url(data:font/woff2;base64,d09GMgABAAAAAAQ8AAwAAAAAB+QAAAPtAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgAIEMCoZUhTMBNgIkAzgLHgAEIAWDEgcgG1IGSC4KbGPxigiLFsm1pad+6TZG47MMEkS1lj27G0ByQJ5YI2kC+WfzsRGG2KV8HEpAVHiQl00hp1S6lbKXVE4h+UXfFyaKbrP3nySQFwYcYBxFRZZgQFDJkEre/wDhtSeuqf+jyvMmGemENo2kn3VZFP2NIolHFa27gU5wRDO3ho+IsIExhtM8lw6/0s4IcBVOEs1WaO8OzAzgXwAQZiINdK78Z3gGCpIEBEfDQUqZ1qK8YIB6iAqUuckBGnsiOIkX6S8u2QknOAKR3UX/RoT1RJUKIAC1qH0AotEDBTTwR0eAP3qDgFDc6LiKRmUvWLhI0eIkSJEu+5d3RNovcIc2jRoyaECfXl06tUUjoD0tFg7wBnwjJwCAwWxCqEgQR5gc+byFmRBvdnrj78EXwPzxsuNmf/JgXXlmHXp8pOjpSaO96LA9Pvo/P0ulG7gPbpi3Og2bcZX5asLFs8XlRT6EDWdiz26B1ad+gnxRBfJ7gMDWoCTZ+m15NDLfHmvrS9rJtVg3Ja6g6JK13LA6NLL7wxO0o7aiFGi1UDeWXtgOXtw4GLVVNM1mpKFzFbcHADawtEa7KZv3MfTAIKtvA5t3rcyZ38iQT1j6YqZM9HAyqW1oGmBAiSRwSpQsampIosnDMjELGRlh2NP8hiPhtv1bYspOHSAXVpyCW5n5aa871avUu0wEoGZEihVW4rGqpWhNVVBUtJRXskZRJVtMUeFdb2mtA1alP2JnQ9VzRLBOIafKiFDnAoIo9iDx4nzc1SmP+iXPpUmRwS5bn0KYZYLv6q814VSv4WCalUt4ZXTEswTYx63VKKZ21rbkRICOKZE6U+C+Slobvyb7RNycsnGc8gniBfmWKnUqcHtxOTy8p2XnJeF1KGZJGBphBIbWqdThq6QSBX7/k9oGrfIYZurAX7kcCd+XiU8jlhley3NsWA9WXV+dlwpOs0o9MUoq6ViG6hnE2OJ12sMAy4/TBnIWSNVqz+T7KtbfUNJUAgAgwMQxYZXzNJDL5IuZTt8CwO545wBwk6FZDQzf/9qk8wZwogAINlPaAEByjL4b43vmE/AMaMTlAvCaAOmKRlqqIogeE/FqR6UNKgORvLFF+cNAgKdUt92VSIygDQAATmrQke4CjAIEtog2wlY8rbC1TLdwg7EduMZzM0fREYYqUZJsKaJFipIGgdJiCOFeBMMFzqBnkmgJUm/fFIlihAs1QZbSpVuURCkQgdKwTmmSpDKiSVOkaKqcLoSGUIniaZahCIlnYQnCpMim6Rdb2b+zm3DxomESxQnj+puB6WDwt9lwR3BiDDHzsQEUGrRooQhhoBDNzlldQSdx+18oAA==) format('woff2');}
+.bar{animation:grow 3s ease-in-out infinite alternate}@keyframes grow{from{opacity:.55}to{opacity:1}}
+</style>
+<defs></defs>
+<rect class="bar" x="0" y="20" width="6" height="40" rx="3" fill="#4F46E5"/>
+<text x="26" y="54" font-family="PS6" font-size="38" fill="#1F2328" text-anchor="start" >Currently Learning</text>
+<line x1="411.48" y1="41" x2="1200" y2="41" stroke="#D0D7DE" stroke-width="1.5"/>
+</svg>

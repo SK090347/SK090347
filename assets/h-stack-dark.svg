@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="84" viewBox="0 0 1200 84" role="img" aria-label="Tech Stack">
+<title>Tech Stack</title>
+<style>
+@font-face{font-family:'PS6';src:url(data:font/woff2;base64,d09GMgABAAAAAAPYAAwAAAAABtgAAAOIAAQBBgAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcMAZgAGwKhQCEHQE2AiQDKAsWAAQgBYMSByAbjAVRVDDeIH4cxm7oITZhuIhTrWIV2nT0p8NNPMbD11r5fs8cdd8FcRIJ7KOALKKx6FJnZAiFAqDdC5RHdNkhO2sOcsi9nDSbnQg44WkWJYsO7r7/AcJrT3/v9D37a52PLfpJExlr0qY2fnvURRln3T/v4u4DpVs80EACoKCmLg2DccA0yHvAUgMLZFN0ylm6XG0GxWroCCDaHAJ5q/V7IwuYTgcBFA4dq6vdya6ANOgSsGYttsNC7WyP/bB/nlVrkQ6815irW/8fsbeeTLOAgDQrvUEjHwkVxsgTGCPfRsAo1fIkDbOAkIi4lLmOaJjkT+AuuuSiC84540hhEVlhTOK8RYwCDGpmIaQA4upze+tGTJ7Q01DqWu32zHLmWdn1JDZcvr+83W7HhqGhsqu1Lp99nHc+dPDSvWWtVsvBly/zotI6d+V4C7XnRpnQjnMvwUhd+msIv4apsoN0+GuYiFqqD3gZ0fsbyhd6+n9C/wUpNXLQsv5Il0rz6RmkXB3Ky5K3i4tIp2K95J+kDcW+yZW7/nQp8mBUOUoUxefuuSQx7qk6ygmIxGsZXbatHXidmTGshaMjrkmRPL01Xug5WbdXyC5htUujnXidhTmim+gf8E32a0DXi+mXit2Kl9OAlIQbZgjZqFv8RLeHs8dw1YuNohkZ3Gh5JGLKcQaTOUFnyTGMpYRMi9wVeXfZWxLrVyF9bGu00X3s0XbOMGHV6wjrsKVFdazRsS0R1a9CxHorkKW+IyoF3qslwWNNum3RkH4tQhssVmLDGsKoW41LVxv2MwtU430SNLoIXokDvb1JFbEbgxNoYBAiiO3+trtzycHqA3te/f2X3/TxF3+e/mr4U+fn0/7266SJBfuD22VwFu7Ys2P1rAoAEKij+9m+fumOquE/vXnVe3h17PQteLd4/mETO/9SMH1DjwSCE15OVwFMAfrsnZvjN76SdulOE0jpqhnJGWBCPmJZko9js4l/Z2lu8+DJNIXYCwB6bJYn6j4cITVC46KRDHPdqCzxYbvGjC45hl3WrYlmuElTls1IiImbQ4IRhQ6JWYSRnB7cnJKQNSt5Z0xKiggV+U2YNydu0gySYzXrzJkSvIOEhGISkP+8IIGQSRlCuRM1eR2WFTZjmXDcbvb4jkmk/BtLgCalhRlFxMxLC5ihYIboDCEVR7ETEgIiIhJB/QSUufNreXaozloEAAAA) format('woff2');}
+.bar{animation:grow 3s ease-in-out infinite alternate}@keyframes grow{from{opacity:.55}to{opacity:1}}
+</style>
+<defs></defs>
+<rect class="bar" x="0" y="20" width="6" height="40" rx="3" fill="#818CF8"/>
+<text x="26" y="54" font-family="PS6" font-size="38" fill="#E6EDF3" text-anchor="start" >Tech Stack</text>
+<line x1="263.128" y1="41" x2="1200" y2="41" stroke="#30363D" stroke-width="1.5"/>
+</svg>

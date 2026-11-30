@@ -1,5 +1,5 @@
 """Minimal SVG builder that tracks which glyphs each embedded font needs."""
-from fontkit import font_face, esc, PALETTE as P
+from fontkit import font_face, esc
 
 class Svg:
     def __init__(self, w, h, title=""):
@@ -10,7 +10,7 @@ class Svg:
     def use(self, font, text):
         self.usage[font] = self.usage.get(font, "") + text
 
-    def text(self, x, y, s, font="JB4", size=14, fill=P["text"], anchor="start", cls="", extra=""):
+    def text(self, x, y, s, font="IN4", size=14, fill="#000", anchor="start", cls="", extra=""):
         self.use(font, s)
         c = f' class="{cls}"' if cls else ""
         self.body.append(

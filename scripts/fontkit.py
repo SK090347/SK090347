@@ -2,7 +2,7 @@
 
 GitHub serves README images in a sandbox that blocks external font requests, so every
 SVG here carries its own base64 @font-face (subset to just the glyphs it uses).
-Fonts: Unbounded, JetBrains Mono, Space Grotesk - all SIL Open Font License 1.1.
+Fonts: Poppins and Inter - SIL Open Font License 1.1.
 """
 import base64, io, os
 from functools import lru_cache
@@ -13,20 +13,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.path.join(HERE, "..", "assets", "fonts")
 
 FAMILIES = {
-    # css family name      file
-    "UB8": "unbounded-800.woff2",
-    "UB5": "unbounded-500.woff2",
-    "JB4": "jbmono-400.woff2",
-    "JB7": "jbmono-700.woff2",
-    "SG5": "grotesk-500.woff2",
-    "SG7": "grotesk-700.woff2",
+    "PS6": "poppins-600.woff2",   # headings
+    "PS5": "poppins-500.woff2",
+    "IN4": "inter-400.woff2",     # body
+    "IN5": "inter-500.woff2",
+    "IN6": "inter-600.woff2",
 }
 
-PALETTE = dict(
-    bg0="#05070F", bg1="#0A0F1E", panel="#0D1326", border="#1C2747",
-    cyan="#22D3EE", violet="#A78BFA", pink="#F472B6", green="#34D399",
-    amber="#FBBF24", text="#E6EDF3", muted="#8B98B8", dim="#4B5878",
-)
+THEMES = {
+    "dark": dict(bg="#0D1117", card="#161B22", card2="#1C2230", border="#30363D", text="#E6EDF3",
+                 muted="#9198A1", faint="#6E7681", accent="#818CF8", accent2="#5EEAD4", soft="#1E2140",
+                 track="#21262D", heat=["#161B22", "#2E3266", "#4C51A8", "#6E73E0", "#A5B4FC"]),
+    "light": dict(bg="#FFFFFF", card="#F6F8FA", card2="#EEF1F5", border="#D0D7DE", text="#1F2328",
+                  muted="#59636E", faint="#818B98", accent="#4F46E5", accent2="#0D9488", soft="#EEF0FF",
+                  track="#E4E8EE", heat=["#EFF2F5", "#C7D2FE", "#A5B4FC", "#6366F1", "#4338CA"]),
+}
+PALETTE = THEMES["dark"]
 
 
 @lru_cache(maxsize=None)
