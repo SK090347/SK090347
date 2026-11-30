@@ -36,7 +36,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg" />
-    <img src="./assets/about-dark.svg" width="100%" alt="About me — AI/ML Engineer focused on natural language processing and deep learning" />
+    <img src="./assets/about-dark.svg" width="100%" alt="About me — AI/ML Engineer focused on natural language processing and deep learning, exploring AI for aerospace" />
   </picture>
 </p>
 
