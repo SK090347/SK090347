@@ -34,9 +34,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg?v=3" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg?v=3" />
-    <img src="./assets/about-dark.svg?v=3" width="100%" alt="About me — AI/ML Engineer focused on natural language processing and deep learning, exploring AI for aerospace" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/about-v2-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/about-v2-light.svg" />
+    <img src="./assets/about-v2-dark.svg" width="100%" alt="About me — AI/ML Engineer focused on natural language processing and deep learning, exploring AI for aerospace" />
   </picture>
 </p>
 

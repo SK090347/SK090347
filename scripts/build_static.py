@@ -95,7 +95,7 @@ def about(t):
         s.text(800, y, k, "IN6", 14, T["faint"], extra='letter-spacing="2.5"')
         s.text(800, y + 30, v, "IN5", 23, T["text"])
         y += 76
-    save("about", t, s)
+    save("about-v2", t, s)
 
 # ------------------------------------------------------------------ focus areas
 FOCUS = [
