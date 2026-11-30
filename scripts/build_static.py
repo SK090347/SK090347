@@ -70,7 +70,8 @@ ABOUT = ("I'm an AI/ML Engineer focused on natural language processing and deep 
          "I work across the full model lifecycle — from the mathematics of neural networks and "
          "fine-tuning transformer models such as BioBERT, to shipping them as clean, usable products "
          "with Python, React and modern tooling.")
-ABOUT2 = ("I care about understanding systems from first principles, writing code that is "
+ABOUT2 = ("I'm driven by deep-tech innovation and love building AI-powered projects. "
+          "I care about understanding systems from first principles, writing code that is "
           "reproducible and well-tested, and building AI that is genuinely useful.")
 GLANCE = [
     ("ROLE", "AI/ML Engineer"),
@@ -81,11 +82,11 @@ GLANCE = [
 ]
 
 def about(t):
-    T = THEMES[t]; W, H = 1200, 470
+    T = THEMES[t]; W, H = 1200, 590
     s = Svg(W, H, "About: " + ABOUT + " " + ABOUT2)
     card_bg(s, W, H, T)
     y = para(s, 48, 82, ABOUT, "IN4", 25, T["text"], 640, 40)
-    para(s, 48, y + 20, ABOUT2, "IN4", 25, T["muted"], 640, 40)
+    y2 = para(s, 48, y + 20, ABOUT2, "IN4", 25, T["muted"], 640, 40)
     s.raw(f'<line x1="760" y1="44" x2="760" y2="{H-44}" stroke="{T["border"]}" stroke-width="1.5"/>')
     y = 82
     for k, v in GLANCE:
