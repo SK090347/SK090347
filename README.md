@@ -87,59 +87,6 @@
 
 <p align="left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/h-building-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/h-building-light.svg" />
-    <img src="./assets/h-building-dark.svg" width="100%" alt="Currently Building" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/build-medner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/build-medner-light.svg" />
-    <img src="./assets/build-medner-dark.svg" width="49%" alt="MedNER — In Research" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/build-transformer-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/build-transformer-light.svg" />
-    <img src="./assets/build-transformer-dark.svg" width="49%" alt="Transformer From Scratch — In Progress" />
-  </picture>
-</p>
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/build-rustgrad-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/build-rustgrad-light.svg" />
-    <img src="./assets/build-rustgrad-dark.svg" width="49%" alt="RustGrad — Planned" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/build-studymate-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/build-studymate-light.svg" />
-    <img src="./assets/build-studymate-dark.svg" width="49%" alt="StudyMate RAG — Planned" />
-  </picture>
-</p>
-
-<br />
-
-<p align="left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/h-learning-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/h-learning-light.svg" />
-    <img src="./assets/h-learning-dark.svg" width="100%" alt="Currently Learning" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/learning-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/learning-light.svg" />
-    <img src="./assets/learning-dark.svg" width="100%" alt="Currently learning: Deep learning with PyTorch, Transformers and Hugging Face, BioBERT and biomedical NLP, model deployment with Gradio and Docker; Rust up next" />
-  </picture>
-</p>
-
-<br />
-
-<p align="left">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/h-stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/h-stack-light.svg" />
     <img src="./assets/h-stack-dark.svg" width="100%" alt="Tech Stack" />
