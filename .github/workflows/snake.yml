@@ -1,11 +1,17 @@
-name: Generate snake animation
+name: Build profile telemetry
 
+# Regenerates the animated contribution snake + the custom "model card" and
+# "neural activity" SVGs, then publishes them to the `output` branch.
 on:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 0 * * *"   # daily, 05:30 IST
   workflow_dispatch:
   push:
     branches: [main]
+
+concurrency:
+  group: profile-telemetry
+  cancel-in-progress: true
 
 jobs:
   generate:
@@ -14,13 +20,38 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: Platane/snk@v3
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          github_user_name: SK090347
+          python-version: "3.12"
+
+      - name: Install font tooling
+        run: pip install fonttools brotli
+
+      - name: Snake animation
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-      - uses: crazy-max/ghaction-github-pages@v3
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#A78BFA&color_dots=#161b22,#0e4a5c,#1b7a8f,#22b8d4,#22D3EE
+
+      - name: Keep previous telemetry as a fallback
+        run: |
+          for f in model-card.svg neural-activity.svg; do
+            curl -fsSL -o "dist/$f" "https://raw.githubusercontent.com/${{ github.repository }}/output/$f" || true
+          done
+
+      - name: Model card + neural activity
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: python scripts/build_live.py dist
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
