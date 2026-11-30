@@ -111,7 +111,7 @@ def hero():
 SECTIONS = [
     ("01", "whoami", "about.svg", "# the human behind the commits"),
     ("02", "training log", "training.svg", "# what I'm learning right now"),
-    ("03", "featured builds", "projects.svg", "# real repos, real code"),
+    ("03", "in the pipeline", "projects.svg", "# what I'm building next"),
     ("04", "tech stack", "stack.svg", "# tools of the trade"),
     ("05", "telemetry", "telemetry.svg", "# auto-refreshed daily by GitHub Actions"),
     ("06", "connect", "connect.svg", "# let's build something"),
@@ -137,30 +137,32 @@ def header(idx, title, fname, comment):
     save("h-" + fname, s)
 
 # ------------------------------------------------------------------ project cards
-PROJECTS = [
-    ("gradtape", "NEURAL NETS", P["violet"], "Reverse-mode autodiff on a scalar tape plus a tiny MLP that learns XOR — backprop from first principles, checked with finite differences.", ["TypeScript", "autodiff", "MLP"], True),
-    ("alignx", "BIOINFORMATICS", P["green"], "Smith–Waterman local alignment: a C++17 engine and a Java reference that share one CLI contract, with Python tests that make them agree.", ["C++17", "Java", "Python"], True),
-    ("CampusOS-Adamas", "FULL-STACK", P["cyan"], "Campus app for Adamas University — map, timetable, people and clubs. Search → understand → navigate → act.", ["Next.js", "Prisma", "OSM"], True),
-    ("satforge", "SOLVERS", P["amber"], "CDCL SAT solver with unit propagation and 1-UIP clause learning, a test harness and a web playground.", ["C++", "Python", "TypeScript"], True),
-    ("raft-lab", "DISTRIBUTED", P["pink"], "Raft leader election, log replication and majority commit in an interactive simulator with fault injection.", ["TypeScript", "consensus"], True),
-    ("lumen-kv", "STORAGE", P["cyan"], "LSM-tree key-value store from scratch — memtable, WAL, SSTables, compaction and Bloom filters.", ["TypeScript", "databases"], True),
-    ("photon", "GRAPHICS", P["amber"], "Progressive Monte Carlo path tracer in the browser — Cornell box, BVH acceleration, PBR materials.", ["TypeScript", "Canvas"], True),
-    ("portfolio", "WEBGL", P["violet"], "3D interactive portfolio with a path-traced WebGL black-hole hero, scroll motion and a projects grid.", ["Next.js", "WebGL", "Tailwind"], True),
+PIPELINE = [  # forward-looking ideas, not shipped repos: (slug, title, kind, accent, desc, tags, status)
+    ("medner", "MedNER", "BIOMEDICAL NLP", P["green"], "Fine-tune BioBERT to tag diseases, drugs and genes in clinical text — served as an interactive Gradio demo.", ["BioBERT", "Transformers", "Gradio"], "researching"),
+    ("transformer-from-scratch", "transformer.from_scratch", "DEEP LEARNING", P["violet"], "Re-implement “Attention Is All You Need” in pure PyTorch — tokenizer to multi-head attention — with notes on every tensor shape.", ["PyTorch", "NumPy", "attention"], "prototyping"),
+    ("rustgrad", "rustgrad", "SYSTEMS × ML", P["amber"], "A tiny tensor + autograd engine in Rust: reverse-mode backprop, an MLP trainer, and benchmarks against NumPy.", ["Rust", "autodiff", "MLP"], "planned"),
+    ("studymate", "StudyMate RAG", "FULL-STACK AI", P["cyan"], "Ask questions over lecture notes and papers — retrieval-augmented generation with a React UI and a MongoDB store.", ["React", "Hugging Face", "MongoDB"], "planned"),
+    ("sentiscope", "SentiScope", "NLP", P["pink"], "Multilingual sentiment and emotion analysis for Indian-language text, containerised and deployable in one command.", ["Transformers", "Docker", "scikit-learn"], "researching"),
+    ("neuroscope", "NeuroScope", "VISUALISATION", P["violet"], "Watch a neural network learn: live weights, activations and loss landscapes in the browser while a model trains.", ["React", "Python", "PyTorch"], "planned"),
 ]
 
-def card(name, kind, accent, desc, tags, live):
+
+def card(slug, name, kind, accent, desc, tags, status):
     W, H = 590, 200
-    s = Svg(W, H, f"{name}: {desc}")
+    s = Svg(W, H, f"{name} ({status}): {desc}")
     s.defs.append(f'<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity=".9"/>'
                   f'<stop offset=".45" stop-color="{P["border"]}"/><stop offset="1" stop-color="{P["border"]}"/></linearGradient>')
     s.defs.append(f'<radialGradient id="gl" cx="0" cy="0" r="1"><stop offset="0" stop-color="{accent}" stop-opacity=".18"/>'
                   f'<stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>')
     s.css.append(".pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.25}}")
-    s.raw(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{P["panel"]}" stroke="url(#b)" stroke-width="1.5"/>')
+    s.raw(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{P["panel"]}" stroke="url(#b)" stroke-width="1.5" stroke-dasharray="{"6 5" if status == "planned" else "none"}"/>')
     s.raw(f'<rect x="1" y="1" width="{W/1.4}" height="{H/1.2}" rx="16" fill="url(#gl)"/>')
     s.raw(f'<circle class="pulse" cx="30" cy="34" r="4.5" fill="{accent}"/>')
     s.text(44, 38, kind, "JB7", 11, accent, extra='letter-spacing="2.5"')
-    s.text(W - 26, 38, "↗ live demo" if live else "↗ repo", "JB4", 11, P["muted"], "end")
+    lab = {"researching": "◌ researching", "prototyping": "▸ prototyping", "planned": "○ planned"}[status]
+    lw = width(lab, "JB4", 11) + 22
+    s.raw(f'<rect x="{W-24-lw}" y="22" width="{lw}" height="22" rx="11" fill="#141c36" stroke="{accent}" stroke-opacity=".5"/>')
+    s.text(W - 24 - lw / 2, 37, lab, "JB4", 11, P["text"], "middle")
     s.text(26, 76, name, "UB5", 21, P["text"])
     for i, ln in enumerate(wrap(desc, "SG5", 15, W - 52)[:3]):
         s.text(26, 106 + i * 21, ln, "SG5", 15, P["muted"])
@@ -170,12 +172,12 @@ def card(name, kind, accent, desc, tags, live):
         s.raw(f'<rect x="{x}" y="{H-38}" width="{tw}" height="22" rx="11" fill="#141c36" stroke="{P["border"]}"/>')
         s.text(x + tw / 2, H - 23, t, "JB4", 11, P["text"], "middle")
         x += tw + 8
-    save(f"card-{name}.svg", s)
+    save(f"idea-{slug}.svg", s)
 
 # ------------------------------------------------------------------ training log
 TRAIN = [  # (topic, progress 0..1 (visual only), status)
     ("python · numpy · scikit-learn", 1.0, "✓ converged"),
-    ("neural nets from scratch · gradtape", 1.0, "✓ converged"),
+    ("neural nets from scratch · backprop", 1.0, "✓ converged"),
     ("pytorch · deep learning", .7, "▸ training"),
     ("transformers · hugging face · NLP", .55, "▸ training"),
     ("BioBERT · biomedical NER", .35, "▸ training"),
@@ -235,5 +237,5 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     hero()
     for sec in SECTIONS: header(*sec)
-    for p in PROJECTS: card(*p)
+    for p in PIPELINE: card(*p)
     training()

@@ -97,6 +97,9 @@ def model_card(u, days):
         w = bw * v / shown
         s.raw(f'<rect x="{x:.1f}" y="100" width="{w+.5:.1f}" height="14" fill="{colors[name]}"/>'); x += w
     s.raw('</g>')
+    if not top:
+        s.raw(f'<rect x="628" y="100" width="{bw}" height="14" rx="7" fill="#151d38"/>')
+        s.text(628, 150, "weights initialising… new public repos incoming", "JB4", 13, P["dim"])
     y = 148
     for i, (name, v) in enumerate(top):
         cx = 628 + (i % 2) * 280; cy = y + (i // 2) * 34

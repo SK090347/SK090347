@@ -12,15 +12,14 @@
 
 <p align="center">
   <a href="https://github.com/SK090347">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=22D3EE&center=true&vCenter=true&width=760&height=40&lines=%3E+training+neural+networks+from+scratch;%3E+NLP+%C2%B7+Transformers+%C2%B7+BioBERT+%C2%B7+Hugging+Face;%3E+full-stack%3A+React+%E2%9F%B7+Python+%E2%9F%B7+Rust;%3E+systems%3A+Raft+%C2%B7+LSM-trees+%C2%B7+SAT+%C2%B7+path+tracing;%3E+loss.backward()%3B+sumit.step()" alt="typing intro" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=22D3EE&center=true&vCenter=true&width=760&height=40&lines=%3E+training+neural+networks+from+scratch;%3E+NLP+%C2%B7+Transformers+%C2%B7+BioBERT+%C2%B7+Hugging+Face;%3E+full-stack%3A+React+%E2%9F%B7+Python+%E2%9F%B7+Rust;%3E+deep+tech%3A+from+first+principles+to+production;%3E+loss.backward()%3B+sumit.step()" alt="typing intro" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/sumit-kumar-ta-sk090347"><img src="https://img.shields.io/badge/LinkedIn-0A0F1E?style=for-the-badge&logo=linkedin&logoColor=22D3EE" alt="LinkedIn" /></a>
   <a href="mailto:tasumitkumar47@gmail.com"><img src="https://img.shields.io/badge/Gmail-0A0F1E?style=for-the-badge&logo=gmail&logoColor=F472B6" alt="Email" /></a>
-  <a href="https://sk090347.github.io/portfolio/"><img src="https://img.shields.io/badge/Portfolio-0A0F1E?style=for-the-badge&logo=githubpages&logoColor=A78BFA" alt="Portfolio" /></a>
-  <a href="https://github.com/SK090347?tab=repositories"><img src="https://img.shields.io/badge/24%2B_Repos-0A0F1E?style=for-the-badge&logo=github&logoColor=E6EDF3" alt="Repositories" /></a>
+  <a href="https://github.com/SK090347"><img src="https://img.shields.io/badge/GitHub-0A0F1E?style=for-the-badge&logo=github&logoColor=A78BFA" alt="GitHub" /></a>
   <a href="https://www.instagram.com/glitch_realm_007"><img src="https://img.shields.io/badge/Instagram-0A0F1E?style=for-the-badge&logo=instagram&logoColor=F472B6" alt="Instagram" /></a>
 </p>
 
@@ -68,8 +67,8 @@ class SumitKumarTa(nn.Module):
 - 🧠 &nbsp;Into **neural networks, NLP & deep tech**
 - 🔬 &nbsp;Exploring **Transformers & BioBERT**
 - 🛠️ &nbsp;Builds **AI-powered & full-stack** apps
-- ⚙️ &nbsp;Loves **systems from scratch** (Raft, LSM, SAT)
-- 🌐 &nbsp;Ships in public — [sk090347.github.io](https://sk090347.github.io/)
+- ⚙️ &nbsp;Loves building **systems from scratch**
+- 🌐 &nbsp;Builds & ships **in public**
 - 🤝 &nbsp;Open to **internships & collaborations**
 
 > *“What I cannot create, I do not understand.”*
@@ -99,7 +98,7 @@ interests:
 
 currently_building:
   - AI-powered projects with PyTorch + Hugging Face
-  - Neural nets from first principles (see: gradtape)
+  - Neural nets from first principles (autodiff, backprop)
   - Gradio demos for models I train
 
 looking_for:
@@ -124,41 +123,34 @@ career_goal: >
 
 <br />
 
-<img src="./assets/h-projects.svg" width="100%" alt="03 — featured builds" />
+<img src="./assets/h-projects.svg" width="100%" alt="03 — in the pipeline" />
+
+<p align="center"><sub>Fresh start: the repos below are <b>being built in public</b> — watch this profile, they'll land here one by one.</sub></p>
 
 <p align="center">
-  <a href="https://github.com/SK090347/gradtape"><img src="./assets/card-gradtape.svg" width="49%" alt="gradtape" /></a>
-  <a href="https://github.com/SK090347/alignx"><img src="./assets/card-alignx.svg" width="49%" alt="alignx" /></a>
+  <img src="./assets/idea-medner.svg" width="49%" alt="medner" />
+  <img src="./assets/idea-transformer-from-scratch.svg" width="49%" alt="transformer-from-scratch" />
 </p>
 <p align="center">
-  <a href="https://github.com/SK090347/CampusOS-Adamas"><img src="./assets/card-CampusOS-Adamas.svg" width="49%" alt="CampusOS-Adamas" /></a>
-  <a href="https://github.com/SK090347/satforge"><img src="./assets/card-satforge.svg" width="49%" alt="satforge" /></a>
+  <img src="./assets/idea-rustgrad.svg" width="49%" alt="rustgrad" />
+  <img src="./assets/idea-studymate.svg" width="49%" alt="studymate" />
 </p>
 <p align="center">
-  <a href="https://github.com/SK090347/raft-lab"><img src="./assets/card-raft-lab.svg" width="49%" alt="raft-lab" /></a>
-  <a href="https://github.com/SK090347/lumen-kv"><img src="./assets/card-lumen-kv.svg" width="49%" alt="lumen-kv" /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/SK090347/photon"><img src="./assets/card-photon.svg" width="49%" alt="photon" /></a>
-  <a href="https://github.com/SK090347/portfolio"><img src="./assets/card-portfolio.svg" width="49%" alt="portfolio" /></a>
+  <img src="./assets/idea-sentiscope.svg" width="49%" alt="sentiscope" />
+  <img src="./assets/idea-neuroscope.svg" width="49%" alt="neuroscope" />
 </p>
 
 <details>
-<summary><b>🗂️ &nbsp;More builds — simulators, storage, tooling & apps</b></summary>
+<summary><b>🧪 &nbsp;Idea backlog — next on the training queue</b></summary>
 <br />
 
-| Project | What it is | Stack | Live |
-|:--|:--|:--|:--:|
-| [**nbody-orbit**](https://github.com/SK090347/nbody-orbit) | N-body gravity with velocity-Verlet integration | C++ · Python · JS | [↗](https://sk090347.github.io/nbody-orbit/) |
-| [**wavefield**](https://github.com/SK090347/wavefield) | 2D FDTD wave-equation simulator — kernel + browser viz | Python · C++ · TS | [↗](https://sk090347.github.io/wavefield/) |
-| [**leafstore**](https://github.com/SK090347/leafstore) | On-disk B+ tree key-value store — fixed pages, range scans | TypeScript | [↗](https://sk090347.github.io/leafstore/) |
-| [**stackvm**](https://github.com/SK090347/stackvm) | Tiny bytecode stack VM — call frames, `.svm` assembler, CLI | TypeScript | [↗](https://sk090347.github.io/stackvm/) |
-| [**horizon-drift**](https://github.com/SK090347/horizon-drift) | Endless open-world 3D driving sandbox | Three.js · Rapier · Vite | [↗](https://sk090347.github.io/horizon-drift/) |
-| [**ts-algorithms**](https://github.com/SK090347/ts-algorithms) | DS&A library — binary search, Dijkstra, Union-Find, LRU, Trie | TypeScript · Vitest | [↗](https://sk090347.github.io/ts-algorithms/) |
-| [**devtools-kit**](https://github.com/SK090347/devtools-kit) | `dtk` CLI — json-pretty, uuid, sha256, mock headers | TypeScript · Node | [↗](https://sk090347.github.io/devtools-kit/) |
-| [**lucid-calc**](https://github.com/SK090347/lucid-calc) | Glass calculator — basic & scientific modes | HTML · CSS · JS | [↗](https://sk090347.github.io/lucid-calc/) |
-| [**inkpad**](https://github.com/SK090347/inkpad) | Local notes with Markdown preview | HTML · CSS · JS | [↗](https://sk090347.github.io/inkpad/) |
-| [**daypulse**](https://github.com/SK090347/daypulse) | Tasks + Pomodoro + daily habits dashboard | HTML · CSS · JS | [↗](https://sk090347.github.io/daypulse/) |
+| Idea | What it would do | Stack |
+|:--|:--|:--|
+| **PaperBot** | Summarise arXiv papers and turn equations into runnable PyTorch snippets | Transformers · Python |
+| **Code-Review LLM** | Small fine-tuned model that leaves review comments on pull requests | Hugging Face · GitHub Actions |
+| **Vision ⨉ Language** | Image-captioning demo that explains *why* it chose each word (attention maps) | PyTorch · Gradio |
+| **Edge Inference** | Quantise a transformer and run it fast on CPU with a Rust runtime | Rust · ONNX |
+| **DSA Visualiser** | Interactive React playground for algorithms and data structures | React · TypeScript |
 
 </details>
 
@@ -270,7 +262,7 @@ The fastest way to reach me is email or LinkedIn.
 
 <a href="https://www.linkedin.com/in/sumit-kumar-ta-sk090347"><img src="https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:tasumitkumar47@gmail.com"><img src="https://img.shields.io/badge/tasumitkumar47%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-<a href="https://sk090347.github.io/"><img src="https://img.shields.io/badge/sk090347.github.io-8B5CF6?style=for-the-badge&logo=githubpages&logoColor=white" alt="Website" /></a>
+<a href="https://github.com/SK090347"><img src="https://img.shields.io/badge/Follow_on_GitHub-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
 
 </div>
 
