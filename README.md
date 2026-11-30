@@ -151,19 +151,6 @@ open_to:
   </picture>
 </p>
 
-<details>
-<summary><b>Project Roadmap</b> — ideas queued next</summary>
-<br />
-
-| Project | Description | Stack |
-|:--|:--|:--|
-| **SentiScope** | Multilingual sentiment and emotion analysis for Indian-language text | Transformers · Docker |
-| **NeuroScope** | Live visualisation of weights, activations and loss landscapes during training | React · PyTorch |
-| **PaperBot** | Summarises arXiv papers and turns key equations into runnable PyTorch snippets | Transformers · Python |
-| **Edge Inference** | Quantised transformer inference on CPU with a Rust runtime | Rust · ONNX |
-
-</details>
-
 <br />
 
 <p align="left">
