@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/SK090347">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=22D3EE&center=true&vCenter=true&width=760&height=40&lines=%3E+training+neural+networks+from+scratch;%3E+NLP+%C2%B7+Transformers+%C2%B7+BioBERT+%C2%B7+Hugging+Face;%3E+full-stack%3A+React+%E2%9F%B7+Python+%E2%9F%B7+Rust;%3E+deep+tech%3A+from+first+principles+to+production;%3E+loss.backward()%3B+sumit.step()" alt="typing intro" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=22D3EE&center=true&vCenter=true&width=760&height=40&lines=%3E+Neural+Networks+%C2%B7+NLP+%C2%B7+Deep+Learning;%3E+fine-tuning+Transformers+%26+BioBERT;%3E+from+gradients+to+production+systems;%3E+full-stack%3A+React+%E2%9F%B7+Python+%E2%9F%B7+Rust;%3E+loss.backward()%3B+optimizer.step()" alt="typing intro" />
   </a>
 </p>
 
@@ -31,55 +31,50 @@
 
 <img src="./assets/h-about.svg" width="100%" alt="01 — whoami" />
 
-<table>
-<tr>
-<td width="58%" valign="top">
+<p align="center">
+  <img src="./assets/sysinfo.svg" width="100%" alt="System info — Sumit Kumar Ta: AI/ML engineer-in-training at Adamas University (B.Tech CSE, AI &amp; ML), Kolkata. Research: NLP, biomedical text mining, representation learning." />
+</p>
+
+<p align="center">
+  I'm <b>Sumit Kumar Ta</b>, an <b>Artificial Intelligence &amp; Machine Learning</b> undergraduate who likes to understand models
+  <i>all the way down</i> — from gradients and attention heads to the APIs and interfaces that put them in people's hands.
+  My work sits where <b>deep learning, natural language processing</b> and <b>full-stack engineering</b> meet.
+</p>
+
+<p align="center">
+  <img src="./assets/research.svg" width="49%" alt="Research interests: NLP; biomedical NLP with BioBERT; neural networks from first principles; representation learning; efficient inference" />
+  <img src="./assets/principles.svg" width="49%" alt="Engineering principles: first principles before frameworks; reproducible experiments; ship the model; typed, tested, documented; learn in public" />
+</p>
+
+<details>
+<summary><b>🐍 &nbsp;<code>class SumitKumarTa(nn.Module)</code> — the developer, as a model</b></summary>
+<br />
 
 ```python
 import torch.nn as nn
 
 class SumitKumarTa(nn.Module):
-    """AI/ML student who ships."""
+    """AI/ML undergraduate · NLP · neural networks · full-stack."""
 
     def __init__(self):
         super().__init__()
-        self.degree   = "B.Tech CSE (AI & ML)"
-        self.campus   = "Adamas University, Kolkata"
-        self.focus    = ["neural networks", "NLP",
-                         "transformers", "full-stack"]
-        self.stack    = ["PyTorch", "Hugging Face",
-                         "React", "Rust", "C++"]
-        self.motto    = "learn it by building it"
+        self.degree    = "B.Tech CSE (AI & ML) — Adamas University"
+        self.location  = "Kolkata, India"
+        self.research  = ["NLP", "biomedical text mining", "representation learning"]
+        self.stack     = ["PyTorch", "Transformers", "BioBERT", "Gradio", "React", "Rust"]
+        self.objective = "build AI systems that are rigorous, fast and genuinely useful"
 
-    def forward(self, idea: str) -> str:
-        model  = self.train(idea)          # research → code
-        app    = self.ship(model)          # code → product
-        return app.open_source()           # product → you
+    def forward(self, problem: str) -> str:
+        theory    = self.read_papers(problem)       # literature → intuition
+        model     = self.train(theory)              # intuition → weights
+        product   = self.ship(model)                # weights → product
+        return product.open_source()                # product → community
 ```
 
-</td>
-<td width="42%" valign="top">
-
-**⚡ Quick overview**
-
-- 🎓 &nbsp;B.Tech CSE · **AI & ML** · Adamas University
-- 📍 &nbsp;Kolkata, India
-- 🧠 &nbsp;Into **neural networks, NLP & deep tech**
-- 🔬 &nbsp;Exploring **Transformers & BioBERT**
-- 🛠️ &nbsp;Builds **AI-powered & full-stack** apps
-- ⚙️ &nbsp;Loves building **systems from scratch**
-- 🌐 &nbsp;Builds & ships **in public**
-- 🤝 &nbsp;Open to **internships & collaborations**
-
-> *“What I cannot create, I do not understand.”*
-> — Richard Feynman
-
-</td>
-</tr>
-</table>
+</details>
 
 <details>
-<summary><b>🧬 &nbsp;Developer profile (yaml)</b></summary>
+<summary><b>🧬 &nbsp;Developer profile — <code>profile.yaml</code></b></summary>
 <br />
 
 ```yaml
@@ -160,13 +155,9 @@ career_goal: >
 
 <div align="center">
 
-<p><sub><code>&nbsp;languages&nbsp;</code></sub></p>
-
-<img src="https://skillicons.dev/icons?i=python,cpp,c,rust,java,js,ts,html,css&theme=dark&perline=9" alt="Python, C++, C, Rust, Java, JavaScript, TypeScript, HTML, CSS" />
-
-<p><sub><code>&nbsp;ai · ml · nlp&nbsp;</code></sub></p>
-
-<img src="https://skillicons.dev/icons?i=pytorch,sklearn&theme=dark" alt="PyTorch, scikit-learn" />
+<p>
+  <sub><code>&nbsp;ai · ml · nlp&nbsp;</code></sub><br /><br />
+  <img src="https://skillicons.dev/icons?i=pytorch,sklearn&theme=dark" alt="PyTorch, scikit-learn" />
 <br />
 <img src="https://img.shields.io/badge/Hugging_Face-0A0F1E?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Hugging Face" />
 <img src="https://img.shields.io/badge/🤗_Transformers-0A0F1E?style=for-the-badge" alt="Transformers" />
@@ -174,22 +165,42 @@ career_goal: >
 <img src="https://img.shields.io/badge/Gradio-0A0F1E?style=for-the-badge&logo=gradio&logoColor=F97316" alt="Gradio" />
 <img src="https://img.shields.io/badge/NumPy-0A0F1E?style=for-the-badge&logo=numpy&logoColor=4DABCF" alt="NumPy" />
 <img src="https://img.shields.io/badge/scikit--learn-0A0F1E?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" alt="scikit-learn" />
+</p>
 
-<p><sub><code>&nbsp;full-stack · frameworks&nbsp;</code></sub></p>
+<br />
 
-<img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,tailwind,threejs,vite,prisma&theme=dark" alt="React, Next.js, Node.js, Tailwind, Three.js, Vite, Prisma" />
+<p>
+  <sub><code>&nbsp;languages&nbsp;</code></sub><br /><br />
+  <img src="https://skillicons.dev/icons?i=python,cpp,c,rust,java,js,ts,html,css&theme=dark&perline=9" alt="Python, C++, C, Rust, Java, JavaScript, TypeScript, HTML, CSS" />
+</p>
 
-<p><sub><code>&nbsp;databases&nbsp;</code></sub></p>
+<br />
 
-<img src="https://skillicons.dev/icons?i=mongodb&theme=dark" alt="MongoDB" />
+<p>
+  <sub><code>&nbsp;full-stack · frameworks&nbsp;</code></sub><br /><br />
+  <img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,tailwind,threejs,vite,prisma&theme=dark" alt="React, Next.js, Node.js, Tailwind, Three.js, Vite, Prisma" />
+</p>
 
-<p><sub><code>&nbsp;dev tools · platforms&nbsp;</code></sub></p>
+<br />
 
-<img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,idea,pycharm,vscode,vercel&theme=dark" alt="Git, GitHub, GitHub Actions, Docker, IntelliJ IDEA, PyCharm, VS Code, Vercel" />
+<p>
+  <sub><code>&nbsp;databases&nbsp;</code></sub><br /><br />
+  <img src="https://skillicons.dev/icons?i=mongodb&theme=dark" alt="MongoDB" />
+</p>
 
-<p><sub><code>&nbsp;operating systems&nbsp;</code></sub></p>
+<br />
 
-<img src="https://skillicons.dev/icons?i=linux,ubuntu,windows&theme=dark" alt="Linux, Ubuntu, Windows" />
+<p>
+  <sub><code>&nbsp;dev tools · platforms&nbsp;</code></sub><br /><br />
+  <img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,idea,pycharm,vscode,vercel&theme=dark" alt="Git, GitHub, GitHub Actions, Docker, IntelliJ IDEA, PyCharm, VS Code, Vercel" />
+</p>
+
+<br />
+
+<p>
+  <sub><code>&nbsp;operating systems&nbsp;</code></sub><br /><br />
+  <img src="https://skillicons.dev/icons?i=linux,ubuntu,windows&theme=dark" alt="Linux, Ubuntu, Windows" />
+</p>
 
 </div>
 
@@ -257,8 +268,8 @@ $ python -c "from sumit import model; print(model.predict('weekend'))"
 
 <div align="center">
 
-**Open to AI/ML internships, research-y side projects and open-source collaboration.**<br />
-The fastest way to reach me is email or LinkedIn.
+**Open to AI/ML internships, research collaborations and open-source work.**<br />
+The fastest way to reach me is email or LinkedIn — I read every message.
 
 <a href="https://www.linkedin.com/in/sumit-kumar-ta-sk090347"><img src="https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:tasumitkumar47@gmail.com"><img src="https://img.shields.io/badge/tasumitkumar47%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>

@@ -233,9 +233,111 @@ def training():
     s.raw('</g>')
     save("training-log.svg", s)
 
+# ------------------------------------------------------------------ neofetch-style system info
+SYSINFO = [
+    ("OS", "AI / ML engineer-in-training"),
+    ("Host", "Adamas University · B.Tech CSE (AI & ML)"),
+    ("Kernel", "Python · PyTorch · Hugging Face Transformers"),
+    ("Uptime", "on GitHub since Jan 2026 · learning every day"),
+    ("Locale", "Kolkata, India · IST (UTC+5:30)"),
+    ("Research", "NLP · biomedical text mining · representation learning"),
+    ("Focus", "neural networks · LLMs · full-stack AI systems"),
+    ("Languages", "Python · C++ · C · Rust · Java · JavaScript"),
+    ("Frameworks", "PyTorch · Transformers · BioBERT · Gradio · React"),
+    ("Data / Ops", "NumPy · scikit-learn · MongoDB · Docker · Git"),
+    ("IDE", "JetBrains suite"),
+    ("Status", "open to AI/ML internships & research collabs"),
+]
+
+def sysinfo():
+    W, H = 1200, 470
+    s = Svg(W, H, "System info: " + "; ".join(f"{k}: {v}" for k, v in SYSINFO))
+    s.defs.append(grad_def("g"))
+    s.defs.append(f'<radialGradient id="halo"><stop offset="0" stop-color="#2a1d6b" stop-opacity=".9"/><stop offset="1" stop-color="{P["bg1"]}" stop-opacity="0"/></radialGradient>')
+    s.css.append(".spin{transform-origin:240px 245px;animation:spin 18s linear infinite}.spin2{transform-origin:240px 245px;animation:spin 28s linear infinite reverse}"
+                 "@keyframes spin{to{transform:rotate(360deg)}}.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}")
+    s.raw(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{P["bg1"]}" stroke="{P["border"]}"/>')
+    s.raw(f'<path d="M1 17 a16 16 0 0 1 16 -16 H{W-17} a16 16 0 0 1 16 16 V40 H1z" fill="#0F1630"/>')
+    for i, c in enumerate(["#FF5F57", "#FEBC2E", "#28C840"]):
+        s.raw(f'<circle cx="{26+i*20}" cy="21" r="6" fill="{c}"/>')
+    s.text(W / 2, 26, "sumit@neural-lab: ~ — neofetch", "JB4", 12, P["muted"], "middle")
+    # emblem
+    cx, cy = 240, 245
+    s.raw(f'<circle cx="{cx}" cy="{cy}" r="170" fill="url(#halo)"/>')
+    for r, cls, n, col in ((150, "spin", 10, P["cyan"]), (112, "spin2", 7, P["violet"]), (76, "spin", 5, P["pink"])):
+        s.raw(f'<g class="{cls}"><circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-opacity=".22" stroke-dasharray="3 7"/>')
+        import math
+        pts = [(cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+        for k, (x, y) in enumerate(pts):
+            x2, y2 = pts[(k + 2) % n]
+            s.raw(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-opacity=".12"/>')
+        for x, y in pts:
+            s.raw(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{P["bg0"]}" stroke="{col}" stroke-width="1.8"/>')
+        s.raw('</g>')
+    s.text(cx, cy + 20, "SK", "UB8", 58, "url(#g)", "middle")
+    s.text(cx, cy + 50, "sumit-kumar-ta", "JB4", 12, P["muted"], "middle")
+    # info
+    x0, y = 470, 82
+    s.text(x0, y, "sumit", "JB7", 17, P["cyan"]); w1 = width("sumit", "JB7", 17)
+    s.text(x0 + w1, y, "@", "JB7", 17, P["text"]); w2 = width("@", "JB7", 17)
+    s.text(x0 + w1 + w2, y, "neural-lab", "JB7", 17, P["violet"])
+    s.raw(f'<line x1="{x0}" y1="{y+12}" x2="{x0+width("sumit@neural-lab","JB7",17)}" y2="{y+12}" stroke="{P["dim"]}" stroke-dasharray="4 3"/>')
+    y += 42
+    for k, v in SYSINFO:
+        s.text(x0, y, k, "JB7", 14, P["pink"] if k == "Status" else P["cyan"])
+        s.text(x0 + 120, y, v, "JB4", 14, P["text"])
+        y += 26
+    for i, c in enumerate([P["bg0"], P["border"], P["cyan"], P["violet"], P["pink"], P["green"], P["amber"], P["text"]]):
+        s.raw(f'<rect x="{x0+i*34}" y="{y-4}" width="30" height="14" rx="3" fill="{c}"/>')
+    s.raw(f'<rect class="blink" x="{x0+8*34+6}" y="{y-6}" width="9" height="17" fill="{P["cyan"]}"/>')
+    save("sysinfo.svg", s)
+
+# ------------------------------------------------------------------ info panels
+PANELS = [
+    ("research.svg", "RESEARCH INTERESTS", "// where my curiosity points", P["cyan"], [
+        ("Natural Language Processing", "transformers, tokenisation, fine-tuning"),
+        ("Biomedical NLP", "BioBERT, clinical named-entity recognition"),
+        ("Neural nets from first principles", "autodiff, optimisation, backprop"),
+        ("Representation learning", "embeddings, attention, interpretability"),
+        ("Efficient inference", "quantisation, systems-level ML in C++ / Rust"),
+    ]),
+    ("principles.svg", "ENGINEERING PRINCIPLES", "// how I build", P["pink"], [
+        ("First principles before frameworks", "derive it, then import it"),
+        ("Reproducible experiments", "seeded runs, tracked metrics, honest baselines"),
+        ("Ship the model, not the notebook", "Gradio, React, Docker"),
+        ("Typed, tested, documented", "code others can extend with confidence"),
+        ("Learn in public", "every build becomes a write-up"),
+    ]),
+]
+
+def panel(fname, title, sub, accent, items):
+    W, H = 590, 360
+    s = Svg(W, H, title + ": " + "; ".join(f"{a} — {b}" for a, b in items))
+    s.defs.append(f'<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity=".8"/>'
+                  f'<stop offset=".5" stop-color="{P["border"]}"/><stop offset="1" stop-color="{P["border"]}"/></linearGradient>')
+    s.defs.append(f'<radialGradient id="gl" cx="0" cy="0" r="1"><stop offset="0" stop-color="{accent}" stop-opacity=".14"/>'
+                  f'<stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>')
+    s.css.append(".pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.25}}")
+    s.raw(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{P["panel"]}" stroke="url(#b)" stroke-width="1.5"/>')
+    s.raw(f'<rect x="1" y="1" width="{W*.8}" height="{H*.7}" rx="16" fill="url(#gl)"/>')
+    s.raw(f'<circle class="pulse" cx="30" cy="38" r="5" fill="{accent}"/>')
+    s.text(46, 44, title, "UB5", 17, P["text"], extra='letter-spacing="1"')
+    s.text(28, 70, sub, "JB4", 12, P["dim"])
+    y = 112
+    for i, (a, b) in enumerate(items):
+        s.text(28, y, f"{i+1:02d}", "JB7", 13, accent)
+        s.text(62, y, a, "SG7", 16, P["text"])
+        s.text(62, y + 21, b, "SG5", 14, P["muted"])
+        if i < len(items) - 1:
+            s.raw(f'<line x1="62" y1="{y+35}" x2="{W-28}" y2="{y+35}" stroke="{P["border"]}" stroke-dasharray="2 4"/>')
+        y += 50
+    save(fname, s)
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     hero()
     for sec in SECTIONS: header(*sec)
     for p in PIPELINE: card(*p)
     training()
+    sysinfo()
+    for pn in PANELS: panel(*pn)
