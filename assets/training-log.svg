@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="404" viewBox="0 0 1200 404" role="img" aria-label="Training log: what Sumit is currently learning">
+<title>Training log: what Sumit is currently learning</title>
+<style>
+@font-face{font-family:'JB4';src:url(data:font/woff2;base64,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) format('woff2');}
+@font-face{font-family:'JB7';src:url(data:font/woff2;base64,d09GMgABAAAAAAMgAA8AAAAABlgAAALHAAI2BAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKgZgP1NUQVRMAEwRCAqCDIFvATYCJAMMCwwABCAFhEYHIAwHGysFAC4K7IZjh0MJxYfK4UllxIkcD/9v97z73Jn3YTFJCbcQKoAV1P2VOdzvd/tmSaOYNVHBdG8GHgmRWkiUVSDi4KZ2jzDg9GaVJvXUTf0nb03FwMYG6rKA03BswIQSGAso0GkeYU5R6g5XXqXOGVO3XaCCRpqIUWN6M9DIoSgAGJo22kntTJuW82ewI6HlPC1IzyuRLqR5wMR5dyyRimEgUZ5BA37QhAHwsmaGZLf+T3YrOiEgtUlfoJmSEMpJqCWhlbR37S1HWH9nj6iqkKsnQZRJz5PmgfQ7MiFFNRAgIUMtmUAtuX6ooJwkaaaVQYYUBfwbF98X3xRvF28IAIQoClURSqACSpgCrAcgB5AJ0apcucqVl8cnn8ypeOyVbLTRwfjpMir6+OPZFY6/2Efv9BWOfTSDnnoN/aDRdRKPP+/Y+/W5aOVDT9W948k2K2I5vGil0z9e6/YnWi+vdPHU8rLbNsGi3v+zzbNr77aP53ePG/WpIScXlt24AWb1PI35K6f2dtt0SaWT+uRfp9/zdfp8xhsf/NlmQsvou8t1w5r/9Nt0zz0H2jnP7H7pg2/6vipnYwsc3P806CeQ+uSz6v9eXVp10H/lsuw3+PKDB8GvPTtV1b/YlZpma4AyEggC7ad5ilYyNRU8JNI8G6C/SXoQSnrJQKhrFV2Qibw8nsdHQyPPo0kVn6GZQX5Bc52iBVrSIKYgZXSIdaygUtxAyygXd6JVVYoHt1VTIR41EiZ5R925cYtz6KHb6DUzaxVevYMJrnAV1Jk7zxiHybBnmMM0FHbvygXOYTiBu4VRjEM763CchCnpqqu17nC3hHMxK2FP4kyR3eKuH3yZN3ElYuHRGSpF7qG77gY2rSjfXRI9H7+UOVp44QrF3GFcB+60OMHSiodTEfGjS23c2YPuXJjAnpx5JgeK1VJ+WvDpKE4/nF8GAAA=) format('woff2');}
+
+.shine{animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-120px)}100%{transform:translateX(360px)}}
+.st{animation:st 1.6s ease-in-out infinite}@keyframes st{50%{opacity:.45}}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+
+</style>
+<defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%" spreadMethod="reflect"><stop offset="0.00" stop-color="#22D3EE"/><stop offset="0.50" stop-color="#A78BFA"/><stop offset="1.00" stop-color="#F472B6"/></linearGradient><clipPath id="c0"><rect x="640" y="97" width="330.0" height="12" rx="6"/></clipPath><clipPath id="c1"><rect x="640" y="131" width="330.0" height="12" rx="6"/></clipPath><clipPath id="c2"><rect x="640" y="165" width="231.0" height="12" rx="6"/></clipPath><clipPath id="c3"><rect x="640" y="199" width="181.5" height="12" rx="6"/></clipPath><clipPath id="c4"><rect x="640" y="233" width="115.5" height="12" rx="6"/></clipPath><clipPath id="c5"><rect x="640" y="267" width="99.0" height="12" rx="6"/></clipPath><clipPath id="c6"><rect x="640" y="301" width="49.5" height="12" rx="6"/></clipPath></defs>
+<rect x="1" y="1" width="1198" height="402" rx="16" fill="#0A0F1E" stroke="#1C2747"/>
+<path d="M1 17 a16 16 0 0 1 16 -16 H1183 a16 16 0 0 1 16 16 V40 H1z" fill="#0F1630"/>
+<circle cx="26" cy="21" r="6" fill="#FF5F57"/>
+<circle cx="46" cy="21" r="6" fill="#FEBC2E"/>
+<circle cx="66" cy="21" r="6" fill="#28C840"/>
+<text x="600.0" y="26" font-family="JB4" font-size="12" fill="#8B98B8" text-anchor="middle" >~/sumit — python train.py</text>
+<g class="ln" style="animation-delay:.2s">
+<text x="28" y="72" font-family="JB7" font-size="14" fill="#34D399" text-anchor="start" >$</text>
+<text x="46" y="72" font-family="JB4" font-size="14" fill="#E6EDF3" text-anchor="start" >python train.py --model sumit --epochs ∞ --lr curiosity --batch projects</text>
+</g>
+<g class="ln" style="animation-delay:0.60s">
+<text x="28" y="108" font-family="JB4" font-size="14" fill="#4B5878" text-anchor="start" >[epoch 01/∞]</text>
+<text x="180" y="108" font-family="JB4" font-size="14" fill="#E6EDF3" text-anchor="start" >python · numpy · scikit-learn</text>
+<rect x="640" y="97" width="330" height="12" rx="6" fill="#151d38"/>
+<g clip-path="url(#c0)"><rect x="640" y="97" width="330.0" height="12" fill="url(#g)"/>
+</g>
+<text x="995" y="108" font-family="JB4" font-size="14" fill="#34D399" text-anchor="start" >✓ converged</text>
+</g>
+<g class="ln" style="animation-delay:0.95s">
+<text x="28" y="142" font-family="JB4" font-size="14" fill="#4B5878" text-anchor="start" >[epoch 02/∞]</text>
+<text x="180" y="142" font-family="JB4" font-size="14" fill="#E6EDF3" text-anchor="start" >neural nets from scratch · gradtape</text>
+<rect x="640" y="131" width="330" height="12" rx="6" fill="#151d38"/>
+<g clip-path="url(#c1)"><rect x="640" y="131" width="330.0" height="12" fill="url(#g)"/>
+</g>
+<text x="995" y="142" font-family="JB4" font-size="14" fill="#34D399" text-anchor="start" >✓ converged</text>
+</g>
+<g class="ln" style="animation-delay:1.30s">
+<text x="28" y="176" font-family="JB4" font-size="14" fill="#4B5878" text-anchor="start" >[epoch 03/∞]</text>
+<text x="180" y="176" font-family="JB4" font-size="14" fill="#E6EDF3" text-anchor="start" >pytorch · deep learning</text>
+<rect x="640" y="165" width="330" height="12" rx="6" fill="#151d38"/>
+<g clip-path="url(#c2)"><rect x="640" y="165" width="231.0" height="12" fill="url(#g)"/>
+<rect class="shine" style="animation-delay:0.6s" x="640" y="165" width="60" height="12" fill="#fff" opacity=".35"/>
+</g>
+<text x="995" y="176" font-family="JB4" font-size="14" fill="#22D3EE" text-anchor="start" class="st" >▸ training</text>
+</g>
+<g class="ln" style="animation-delay:1.65s">
+<text x="28" y="210" font-family="JB4" font-size="14" fill="#4B5878" text-anchor="start" >[epoch 04/∞]</text>
+<text x="180" y="210" font-family="JB4" font-size="14" fill="#E6EDF3" text-anchor="start" >transformers · hugging face · NLP</text>
+<rect x="640" y="199" width="330" height="12" rx="6" fill="#151d38"/>
+<g clip-path="url(#c3)"><rect x="640" y="199" width="181.5" height="12" fill="url(#g)"/>
+<rect class="shine" style="animation-delay:0.9s" x="640" y="199" width="60" height="12" fill="#fff" opacity=".35"/>
+</g>
+<text x="995" y="210" font-family="JB4" font-size="14" fill="#22D3EE" text-anchor="start" class="st" >▸ training</text>
+</g>
+<g class="ln" style="animation-delay:2.00s">
+<text x="28" y="244" font-family="JB4" font-size="14" fill="#4B5878" text-anchor="start" >[epoch 05/∞]</text>
+<text x="180" y="244" font-family="JB4" font-size="14" fill="#E6EDF3" text-anchor="start" >BioBERT · biomedical NER</text>
+<rect x="640" y="233" width="330" height="12" rx="6" fill="#151d38"/>
+<g clip-path="url(#c4)"><rect x="640" y="233" width="115.5" height="12" fill="url(#g)"/>
+<rect class="shine" style="animation-delay:1.2s" x="640" y="233" width="60" height="12" fill="#fff" opacity=".35"/>
+</g>
+<text x="995" y="244" font-family="JB4" font-size="14" fill="#22D3EE" text-anchor="start" class="st" >▸ training</text>
+</g>
+<g class="ln" style="animation-delay:2.35s">
+<text x="28" y="278" font-family="JB4" font-size="14" fill="#4B5878" text-anchor="start" >[epoch 06/∞]</text>
+<text x="180" y="278" font-family="JB4" font-size="14" fill="#E6EDF3" text-anchor="start" >gradio demos · docker · shipping ML</text>
+<rect x="640" y="267" width="330" height="12" rx="6" fill="#151d38"/>
+<g clip-path="url(#c5)"><rect x="640" y="267" width="99.0" height="12" fill="url(#g)"/>
+<rect class="shine" style="animation-delay:1.5s" x="640" y="267" width="60" height="12" fill="#fff" opacity=".35"/>
+</g>
+<text x="995" y="278" font-family="JB4" font-size="14" fill="#22D3EE" text-anchor="start" class="st" >▸ training</text>
+</g>
+<g class="ln" style="animation-delay:2.70s">
+<text x="28" y="312" font-family="JB4" font-size="14" fill="#4B5878" text-anchor="start" >[epoch 07/∞]</text>
+<text x="180" y="312" font-family="JB4" font-size="14" fill="#E6EDF3" text-anchor="start" >rust · systems for ML</text>
+<rect x="640" y="301" width="330" height="12" rx="6" fill="#151d38"/>
+<g clip-path="url(#c6)"><rect x="640" y="301" width="49.5" height="12" fill="url(#g)"/>
+<rect class="shine" style="animation-delay:1.8s" x="640" y="301" width="60" height="12" fill="#fff" opacity=".35"/>
+</g>
+<text x="995" y="312" font-family="JB4" font-size="14" fill="#FBBF24" text-anchor="start" class="st" >◦ warming up</text>
+</g>
+<g class="ln" style="animation-delay:3.25s">
+<text x="28" y="360" font-family="JB7" font-size="14" fill="#A78BFA" text-anchor="start" >&gt;</text>
+<text x="46" y="360" font-family="JB4" font-size="14" fill="#8B98B8" text-anchor="start" >val_loss ↓ · overfitting to curiosity · next checkpoint: shipping AI products</text>
+<rect class="blink" x="698.8" y="347" width="9" height="16" fill="#22D3EE"/>
+</g>
+</svg>

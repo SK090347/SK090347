@@ -1,187 +1,279 @@
-<!-- ============================================================
-  Sumit Kumar Ta · GitHub Profile
-  Honest portfolio presentation — no invented credentials
-  ============================================================ -->
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  SK090347 · Sumit Kumar Ta · profile README                  ║
+  ║  Custom SVGs: assets/ (python scripts/build_static.py)       ║
+  ║  Live telemetry: output branch (.github/workflows/snake.yml) ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
 
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:58A6FF,50:C4A574,100:0D1117&height=160&section=header&text=SUMIT%20KUMAR%20TA&fontSize=40&fontAlignY=35&fontColor=ffffff&desc=Engineer%20%C2%B7%20Builder%20%C2%B7%20Systems%20Thinker%20%C2%B7%20Kolkata&descAlignY=55&descSize=14&animation=fadeIn" alt="header" width="100%" />
-</div>
+<p align="center">
+  <img src="./assets/hero.svg" width="100%" alt="Sumit Kumar Ta — B.Tech CSE (AI &amp; ML), Adamas University. I build AI-powered things and the systems beneath them." />
+</p>
 
-<div align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2800&pause=1200&color=58A6FF&center=true&vCenter=true&width=720&height=45&lines=Engineer+%C2%B7+Builder+%C2%B7+Systems+thinker;C%2B%2B+%C2%B7+Python+%C2%B7+TypeScript+%C2%B7+systems" alt="Typing SVG" />
+<p align="center">
+  <a href="https://github.com/SK090347">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2600&pause=900&color=22D3EE&center=true&vCenter=true&width=760&height=40&lines=%3E+training+neural+networks+from+scratch;%3E+NLP+%C2%B7+Transformers+%C2%B7+BioBERT+%C2%B7+Hugging+Face;%3E+full-stack%3A+React+%E2%9F%B7+Python+%E2%9F%B7+Rust;%3E+systems%3A+Raft+%C2%B7+LSM-trees+%C2%B7+SAT+%C2%B7+path+tracing;%3E+loss.backward()%3B+sumit.step()" alt="typing intro" />
   </a>
-</div>
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/sumit-kumar-ta-sk090347"><img src="https://img.shields.io/badge/LinkedIn-0A0F1E?style=for-the-badge&logo=linkedin&logoColor=22D3EE" alt="LinkedIn" /></a>
+  <a href="mailto:tasumitkumar47@gmail.com"><img src="https://img.shields.io/badge/Gmail-0A0F1E?style=for-the-badge&logo=gmail&logoColor=F472B6" alt="Email" /></a>
+  <a href="https://sk090347.github.io/portfolio/"><img src="https://img.shields.io/badge/Portfolio-0A0F1E?style=for-the-badge&logo=githubpages&logoColor=A78BFA" alt="Portfolio" /></a>
+  <a href="https://github.com/SK090347?tab=repositories"><img src="https://img.shields.io/badge/24%2B_Repos-0A0F1E?style=for-the-badge&logo=github&logoColor=E6EDF3" alt="Repositories" /></a>
+  <a href="https://www.instagram.com/glitch_realm_007"><img src="https://img.shields.io/badge/Instagram-0A0F1E?style=for-the-badge&logo=instagram&logoColor=F472B6" alt="Instagram" /></a>
+</p>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=SK090347&label=PROFILE%20VIEWS&color=8B5CF6&style=for-the-badge" alt="profile views" />
+</p>
 
 <br />
 
-<div align="center">
+<img src="./assets/h-about.svg" width="100%" alt="01 — whoami" />
 
-[![GitHub](https://img.shields.io/badge/GitHub-SK090347-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/SK090347)
-[![Portfolio](https://img.shields.io/badge/Portfolio-sk090347.github.io-58A6FF?style=flat-square&logo=githubpages&logoColor=white)](https://sk090347.github.io/)
-[![Email](https://img.shields.io/badge/Email-tasumitkumar47%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:tasumitkumar47@gmail.com)
-[![Location](https://img.shields.io/badge/Kolkata-0D1117?style=flat-square&logo=googlemaps&logoColor=C4A574)](https://github.com/SK090347)
-[![License](https://img.shields.io/badge/Open%20Source-MIT%20%2F%20Apache--2.0-3DA639?style=flat-square)](./LICENSES.md)
+<table>
+<tr>
+<td width="58%" valign="top">
 
-</div>
+```python
+import torch.nn as nn
 
----
+class SumitKumarTa(nn.Module):
+    """AI/ML student who ships."""
 
-## About
+    def __init__(self):
+        super().__init__()
+        self.degree   = "B.Tech CSE (AI & ML)"
+        self.campus   = "Adamas University, Kolkata"
+        self.focus    = ["neural networks", "NLP",
+                         "transformers", "full-stack"]
+        self.stack    = ["PyTorch", "Hugging Face",
+                         "React", "Rust", "C++"]
+        self.motto    = "learn it by building it"
 
-I'm **Sumit Kumar Ta** — a product-minded engineer based in **Kolkata**. I build typed, end-to-end systems and ship them in public.
-
-I care about clarity of thought, maintainable code across languages, tasteful UX, and honest open source. No inflated credentials — the repos, tests, and releases are the résumé.
-
-**Portfolio hub** → [sk090347.github.io](https://sk090347.github.io/)
-
-**Focus areas**
-- Systems from scratch — consensus, storage engines, solvers, simulation, graphics
-- Multi-language cores (C++ / Python / TypeScript / Java) with clear boundaries
-- Full-stack TypeScript products (Next.js, Node, Prisma)
-- Algorithms, data structures, and systems design
-- Interactive / geospatial UX when the problem needs it
-- Small, well-tested libraries and CLI tooling
-
-> *Build like the work will be reviewed by someone who has shipped at scale.*
-
----
-
-## Apps
-
-*Ship-ready static web apps — try Live first.*
-
-| App | What it is | Live |
-|:----|:-----------|:-----|
-| [**lucid-calc**](https://github.com/SK090347/lucid-calc) | Glass calculator — basic & scientific, keyboard, history | [Open →](https://sk090347.github.io/lucid-calc/) |
-| [**inkpad**](https://github.com/SK090347/inkpad) | Local notes — Markdown preview, search, autosave | [Open →](https://sk090347.github.io/inkpad/) |
-| [**daypulse**](https://github.com/SK090347/daypulse) | Tasks + Pomodoro 25/5 + daily habits dashboard | [Open →](https://sk090347.github.io/daypulse/) |
-
-
----
-
-## Systems & multi-language builds
-
-*Deep systems work first — for recruiters scanning in under a minute. Governing equations & complexity are documented in each repo README (`$…$` / `$$…$$`).*
-
-| Project | What it is | Stack / focus |
-|:--------|:-----------|:--------------|
-| [**raft-lab**](https://github.com/SK090347/raft-lab) | Interactive Raft consensus simulator — visualization, fault injection, testable state machine | TypeScript · distributed systems |
-| [**lumen-kv**](https://github.com/SK090347/lumen-kv) | LSM-tree key-value store from scratch — memtable, WAL, SSTables, compaction, Bloom filters | TypeScript · databases / systems |
-| [**photon**](https://github.com/SK090347/photon) | Progressive browser path tracer — Cornell box, BVH, PBR materials | TypeScript · Canvas · computer graphics |
-| [**satforge**](https://github.com/SK090347/satforge) | CDCL SAT solver — core engine, harness, and web playground | C++ · Python · TypeScript |
-| [**nbody-orbit**](https://github.com/SK090347/nbody-orbit) | High-performance N-body gravity simulator — core, analysis, visualization | C++ · Python · JavaScript |
-| [**alignx**](https://github.com/SK090347/alignx) | Smith-Waterman sequence alignment — engine, reference, CLI | C++ · Java · Python |
-| [**wavefield**](https://github.com/SK090347/wavefield) | 2D acoustic / EM wave FDTD simulator — kernel + browser viz | Python · C++ · TypeScript |
-
----
-
-## Featured work
-
-*Apps lead above; equal weight here across product, algorithms, tooling, and notes.*
-
-| Project | What it is | Stack / focus |
-|:--------|:-----------|:--------------|
-| [**lucid-calc**](https://github.com/SK090347/lucid-calc) | Glass calculator — basic & scientific, keyboard, history | HTML · CSS · JS · **[Live](https://sk090347.github.io/lucid-calc/)** |
-| [**inkpad**](https://github.com/SK090347/inkpad) | Local notes — Markdown preview, search, autosave | HTML · CSS · JS · **[Live](https://sk090347.github.io/inkpad/)** |
-| [**daypulse**](https://github.com/SK090347/daypulse) | Tasks + Pomodoro 25/5 + daily habits | HTML · CSS · JS · **[Live](https://sk090347.github.io/daypulse/)** |
-| [**CampusOS-Adamas**](https://github.com/SK090347/CampusOS-Adamas) | Campus digital OS — search → understand → navigate → act | Next.js · Prisma · Leaflet/OSM |
-| [**horizon-drift**](https://github.com/SK090347/horizon-drift) | Browser endless open-world 3D driving sandbox | Three.js · Rapier · Vite |
-| [**leetcode**](https://github.com/SK090347/leetcode) | Hard LeetCode solutions — patterns, complexity, CI | TypeScript · Vitest |
-| [**ts-algorithms**](https://github.com/SK090347/ts-algorithms) | Classic DS&A library implementations with Vitest | TypeScript · library |
-| [**devtools-kit**](https://github.com/SK090347/devtools-kit) | Focused CLI utilities (`dtk`) for daily engineering | TypeScript · Node |
-| [**system-design-notes**](https://github.com/SK090347/system-design-notes) | Architecture notebook — shortener, rate limiter, feeds | Markdown · Mermaid |
-
----
-
-## Tech stack
-
-<div align="center">
-
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-
-</div>
-
----
-
-## How I work
-
-```text
-Understand the domain → Design a thin architecture → Ship an end-to-end slice → Measure & refine
+    def forward(self, idea: str) -> str:
+        model  = self.train(idea)          # research → code
+        app    = self.ship(model)          # code → product
+        return app.open_source()           # product → you
 ```
 
-- Prefer working software with tests and releases over unfinished scaffolds
-- Typed boundaries, readable READMEs, clear licenses
-- Study systems design and algorithms deliberately — then apply them in products
+</td>
+<td width="42%" valign="top">
 
----
+**⚡ Quick overview**
 
-## Analytics
+- 🎓 &nbsp;B.Tech CSE · **AI & ML** · Adamas University
+- 📍 &nbsp;Kolkata, India
+- 🧠 &nbsp;Into **neural networks, NLP & deep tech**
+- 🔬 &nbsp;Exploring **Transformers & BioBERT**
+- 🛠️ &nbsp;Builds **AI-powered & full-stack** apps
+- ⚙️ &nbsp;Loves **systems from scratch** (Raft, LSM, SAT)
+- 🌐 &nbsp;Ships in public — [sk090347.github.io](https://sk090347.github.io/)
+- 🤝 &nbsp;Open to **internships & collaborations**
+
+> *“What I cannot create, I do not understand.”*
+> — Richard Feynman
+
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>🧬 &nbsp;Developer profile (yaml)</b></summary>
+<br />
+
+```yaml
+name:        Sumit Kumar Ta
+handle:      SK090347
+education:   B.Tech in Computer Science & Engineering (AI & ML) — Adamas University
+location:    Kolkata, India
+role:        AI/ML student · builder
+
+interests:
+  - Machine Learning & Neural Networks
+  - Natural Language Processing (Transformers, BioBERT)
+  - Full-stack & Software Development
+  - Systems from scratch: consensus, storage engines, solvers, simulation
+  - Deep-tech concepts & research papers
+
+currently_building:
+  - AI-powered projects with PyTorch + Hugging Face
+  - Neural nets from first principles (see: gradtape)
+  - Gradio demos for models I train
+
+looking_for:
+  - AI/ML internships
+  - Open-source contributions
+  - Collaborators on ambitious side projects
+
+career_goal: >
+  Build scalable, AI-powered software that creates
+  meaningful real-world impact.
+```
+
+</details>
+
+<br />
+
+<img src="./assets/h-training.svg" width="100%" alt="02 — training log" />
+
+<p align="center">
+  <img src="./assets/training-log.svg" width="100%" alt="Training log: Python, NumPy, scikit-learn converged; neural nets from scratch converged; PyTorch, Transformers/Hugging Face, BioBERT, Gradio/Docker in training; Rust warming up" />
+</p>
+
+<br />
+
+<img src="./assets/h-projects.svg" width="100%" alt="03 — featured builds" />
+
+<p align="center">
+  <a href="https://github.com/SK090347/gradtape"><img src="./assets/card-gradtape.svg" width="49%" alt="gradtape" /></a>
+  <a href="https://github.com/SK090347/alignx"><img src="./assets/card-alignx.svg" width="49%" alt="alignx" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/SK090347/CampusOS-Adamas"><img src="./assets/card-CampusOS-Adamas.svg" width="49%" alt="CampusOS-Adamas" /></a>
+  <a href="https://github.com/SK090347/satforge"><img src="./assets/card-satforge.svg" width="49%" alt="satforge" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/SK090347/raft-lab"><img src="./assets/card-raft-lab.svg" width="49%" alt="raft-lab" /></a>
+  <a href="https://github.com/SK090347/lumen-kv"><img src="./assets/card-lumen-kv.svg" width="49%" alt="lumen-kv" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/SK090347/photon"><img src="./assets/card-photon.svg" width="49%" alt="photon" /></a>
+  <a href="https://github.com/SK090347/portfolio"><img src="./assets/card-portfolio.svg" width="49%" alt="portfolio" /></a>
+</p>
+
+<details>
+<summary><b>🗂️ &nbsp;More builds — simulators, storage, tooling & apps</b></summary>
+<br />
+
+| Project | What it is | Stack | Live |
+|:--|:--|:--|:--:|
+| [**nbody-orbit**](https://github.com/SK090347/nbody-orbit) | N-body gravity with velocity-Verlet integration | C++ · Python · JS | [↗](https://sk090347.github.io/nbody-orbit/) |
+| [**wavefield**](https://github.com/SK090347/wavefield) | 2D FDTD wave-equation simulator — kernel + browser viz | Python · C++ · TS | [↗](https://sk090347.github.io/wavefield/) |
+| [**leafstore**](https://github.com/SK090347/leafstore) | On-disk B+ tree key-value store — fixed pages, range scans | TypeScript | [↗](https://sk090347.github.io/leafstore/) |
+| [**stackvm**](https://github.com/SK090347/stackvm) | Tiny bytecode stack VM — call frames, `.svm` assembler, CLI | TypeScript | [↗](https://sk090347.github.io/stackvm/) |
+| [**horizon-drift**](https://github.com/SK090347/horizon-drift) | Endless open-world 3D driving sandbox | Three.js · Rapier · Vite | [↗](https://sk090347.github.io/horizon-drift/) |
+| [**ts-algorithms**](https://github.com/SK090347/ts-algorithms) | DS&A library — binary search, Dijkstra, Union-Find, LRU, Trie | TypeScript · Vitest | [↗](https://sk090347.github.io/ts-algorithms/) |
+| [**devtools-kit**](https://github.com/SK090347/devtools-kit) | `dtk` CLI — json-pretty, uuid, sha256, mock headers | TypeScript · Node | [↗](https://sk090347.github.io/devtools-kit/) |
+| [**lucid-calc**](https://github.com/SK090347/lucid-calc) | Glass calculator — basic & scientific modes | HTML · CSS · JS | [↗](https://sk090347.github.io/lucid-calc/) |
+| [**inkpad**](https://github.com/SK090347/inkpad) | Local notes with Markdown preview | HTML · CSS · JS | [↗](https://sk090347.github.io/inkpad/) |
+| [**daypulse**](https://github.com/SK090347/daypulse) | Tasks + Pomodoro + daily habits dashboard | HTML · CSS · JS | [↗](https://sk090347.github.io/daypulse/) |
+
+</details>
+
+<br />
+
+<img src="./assets/h-stack.svg" width="100%" alt="04 — tech stack" />
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=SK090347&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&icon_color=C4A574&text_color=C9D1D9&ring_color=C4A574&include_all_commits=true&count_private=true" alt="GitHub stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SK090347&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9" alt="Top languages" />
+
+<p><sub><code>&nbsp;languages&nbsp;</code></sub></p>
+
+<img src="https://skillicons.dev/icons?i=python,cpp,c,rust,java,js,ts,html,css&theme=dark&perline=9" alt="Python, C++, C, Rust, Java, JavaScript, TypeScript, HTML, CSS" />
+
+<p><sub><code>&nbsp;ai · ml · nlp&nbsp;</code></sub></p>
+
+<img src="https://skillicons.dev/icons?i=pytorch,sklearn&theme=dark" alt="PyTorch, scikit-learn" />
+<br />
+<img src="https://img.shields.io/badge/Hugging_Face-0A0F1E?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="Hugging Face" />
+<img src="https://img.shields.io/badge/🤗_Transformers-0A0F1E?style=for-the-badge" alt="Transformers" />
+<img src="https://img.shields.io/badge/🧬_BioBERT-0A0F1E?style=for-the-badge" alt="BioBERT" />
+<img src="https://img.shields.io/badge/Gradio-0A0F1E?style=for-the-badge&logo=gradio&logoColor=F97316" alt="Gradio" />
+<img src="https://img.shields.io/badge/NumPy-0A0F1E?style=for-the-badge&logo=numpy&logoColor=4DABCF" alt="NumPy" />
+<img src="https://img.shields.io/badge/scikit--learn-0A0F1E?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" alt="scikit-learn" />
+
+<p><sub><code>&nbsp;full-stack · frameworks&nbsp;</code></sub></p>
+
+<img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,tailwind,threejs,vite,prisma&theme=dark" alt="React, Next.js, Node.js, Tailwind, Three.js, Vite, Prisma" />
+
+<p><sub><code>&nbsp;databases&nbsp;</code></sub></p>
+
+<img src="https://skillicons.dev/icons?i=mongodb&theme=dark" alt="MongoDB" />
+
+<p><sub><code>&nbsp;dev tools · platforms&nbsp;</code></sub></p>
+
+<img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,idea,pycharm,vscode,vercel&theme=dark" alt="Git, GitHub, GitHub Actions, Docker, IntelliJ IDEA, PyCharm, VS Code, Vercel" />
+
+<p><sub><code>&nbsp;operating systems&nbsp;</code></sub></p>
+
+<img src="https://skillicons.dev/icons?i=linux,ubuntu,windows&theme=dark" alt="Linux, Ubuntu, Windows" />
+
 </div>
 
 <br />
 
-<div align="center">
-  <img src="https://streak-stats.demolab.com/?user=SK090347&theme=tokyonight&hide_border=true&background=0D1117&ring=58A6FF&fire=C4A574&currStreakLabel=C4A574&sideLabels=C9D1D9&dates=8B949E" alt="GitHub streak" />
-</div>
+<img src="./assets/h-telemetry.svg" width="100%" alt="05 — telemetry" />
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SK090347/SK090347/output/model-card.svg" width="100%" alt="Model card — live GitHub stats and language weights" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SK090347/SK090347/output/neural-activity.svg" width="100%" alt="Neural activity — contributions over the last year" />
+</p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com/?user=SK090347&theme=tokyonight&hide_border=true&background=0A0F1E&ring=A78BFA&fire=F472B6&currStreakLabel=22D3EE&sideLabels=E6EDF3&sideNums=E6EDF3&currStreakNum=E6EDF3&dates=8B98B8&stroke=1C2747&border_radius=16" width="62%" alt="GitHub streak" />
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SK090347/SK090347/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/SK090347/SK090347/output/github-contribution-grid-snake.svg" />
+    <img src="https://raw.githubusercontent.com/SK090347/SK090347/output/github-contribution-grid-snake-dark.svg" width="100%" alt="contribution snake" />
+  </picture>
+</p>
+
+<details>
+<summary><b>🧭 &nbsp;How I build — idea → model → product</b></summary>
+<br />
+
+```mermaid
+flowchart LR
+    A[💡 Idea] --> B[📚 Read the paper / docs]
+    B --> C[🧪 Prototype in a notebook]
+    C --> D[🧠 Train & evaluate<br/>PyTorch · Hugging Face]
+    D --> E[🚀 Ship it<br/>Gradio · React · Docker]
+    E --> F[📈 Measure & iterate]
+    F -.feedback.-> C
+```
+
+- Working software with tests beats unfinished scaffolds
+- Typed boundaries, readable READMEs, honest licenses
+- Build from first principles first — then reach for the framework
+
+</details>
+
+<details>
+<summary><b>🎲 &nbsp;Run inference on me</b></summary>
+<br />
+
+```console
+$ python -c "from sumit import model; print(model.predict('weekend'))"
+>>> 0.62  building something with neural nets
+>>> 0.21  reading about transformers / deep tech
+>>> 0.12  debugging the thing I built at 2 a.m.
+>>> 0.05  touching grass (rare event, high variance)
+```
+
+</details>
 
 <br />
 
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=SK090347&theme=tokyo-night&hide_border=true&area=true&custom_title=Contribution%20activity" alt="Activity graph" width="100%" />
-</div>
-
-<br />
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/SK090347/SK090347/output/github-contribution-grid-snake-dark.svg" alt="snake" width="100%" />
-</div>
-
-<p align="center"><em>Live metrics · real contributions only.</em></p>
-
----
-
-## Licenses
-
-Software under **MIT** and/or **Apache-2.0**. Writing under **CC-BY-4.0**. This profile under **CC0**.
-
-Full map → [LICENSES.md](./LICENSES.md)
-
----
-
-## Connect
+<img src="./assets/h-connect.svg" width="100%" alt="06 — connect" />
 
 <div align="center">
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-sk090347.github.io-58A6FF?style=for-the-badge&logo=githubpages&logoColor=white)](https://sk090347.github.io/)
-[![GitHub](https://img.shields.io/badge/GitHub-SK090347-181717?style=for-the-badge&logo=github)](https://github.com/SK090347)
-[![Email](https://img.shields.io/badge/Email-tasumitkumar47%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:tasumitkumar47@gmail.com)
+**Open to AI/ML internships, research-y side projects and open-source collaboration.**<br />
+The fastest way to reach me is email or LinkedIn.
 
-**Open to thoughtful collaboration · building in public · Kolkata**
+<a href="https://www.linkedin.com/in/sumit-kumar-ta-sk090347"><img src="https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="mailto:tasumitkumar47@gmail.com"><img src="https://img.shields.io/badge/tasumitkumar47%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="https://sk090347.github.io/"><img src="https://img.shields.io/badge/sk090347.github.io-8B5CF6?style=for-the-badge&logo=githubpages&logoColor=white" alt="Website" /></a>
 
 </div>
 
-<br />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22D3EE,50:8B5CF6,100:F472B6&height=130&section=footer&text=keep%20building.&fontSize=26&fontColor=05070F&fontAlignY=72&animation=twinkling" width="100%" alt="footer" />
 
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:161B22,100:58A6FF&height=100&section=footer&text=Thanks%20for%20visiting%20%C2%B7%20Let's%20build&fontSize=14&fontColor=C9D1D9&animation=fadeIn" alt="footer wave" width="100%" />
-</div>
+<p align="center"><sub>Hand-built SVGs with embedded <b>Unbounded</b>, <b>JetBrains Mono</b> &amp; <b>Space Grotesk</b> (SIL OFL) · telemetry refreshed daily by GitHub Actions · <a href="./LICENSES.md">licenses</a></sub></p>

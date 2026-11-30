@@ -1,0 +1,239 @@
+"""Generates the static, hand-designed SVGs in assets/ (hero, section headers,
+project cards, training log). Run:  python scripts/build_static.py
+Edit the data blocks below to update content."""
+import os, random
+from svgkit import Svg
+from fontkit import PALETTE as P, width, wrap, esc
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+GRAD = [P["cyan"], P["violet"], P["pink"]]
+
+def save(name, svg):
+    with open(os.path.join(OUT, name), "w") as f:
+        f.write(svg.render())
+    print("wrote", name)
+
+def grad_def(gid, colors=GRAD, animate=False, x2="100%", user=None):
+    stops = "".join(f'<stop offset="{i/(len(colors)-1):.2f}" stop-color="{c}"/>' for i, c in enumerate(colors))
+    anim = ('<animateTransform attributeName="gradientTransform" type="translate" '
+            'values="-0.3 0;0.3 0;-0.3 0" dur="8s" repeatCount="indefinite"/>') if animate else ""
+    if user:
+        return (f'<linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="{user[0]}" y1="0" x2="{user[1]}" y2="0">{stops}</linearGradient>')
+    return (f'<linearGradient id="{gid}" x1="0%" y1="0%" x2="{x2}" y2="0%" '
+            f'spreadMethod="reflect">{stops}{anim}</linearGradient>')
+
+# ------------------------------------------------------------------ hero
+def hero():
+    W, H = 1200, 440
+    s = Svg(W, H, "Sumit Kumar Ta - AI & ML student building intelligent software")
+    s.defs.append(grad_def("g", animate=True))
+    s.defs.append(grad_def("edge", [P["cyan"], P["violet"], P["pink"]], user=(60, 1140)))
+    s.defs.append(f'<radialGradient id="glow" cx="50%" cy="48%" r="55%"><stop offset="0" stop-color="#1A1240"/>'
+                  f'<stop offset="0.55" stop-color="{P["bg1"]}"/><stop offset="1" stop-color="{P["bg0"]}"/></radialGradient>')
+    s.defs.append('<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">'
+                  '<circle cx="1" cy="1" r="1" fill="#1B2440"/></pattern>')
+    s.defs.append('<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>')
+    s.defs.append('<clipPath id="r"><rect width="1200" height="440" rx="22"/></clipPath>')
+    s.css.append("""
+.node{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.sig{stroke-dasharray:10 600;animation:flow 3.6s linear infinite}
+@keyframes flow{from{stroke-dashoffset:610}to{stroke-dashoffset:0}}
+.blink{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+""")
+    s.raw('<g clip-path="url(#r)">')
+    s.raw(f'<rect width="{W}" height="{H}" fill="url(#glow)"/><rect width="{W}" height="{H}" fill="url(#dots)" opacity=".7"/>')
+
+    # network: input layers on the left, output layers on the right, "hidden layer" = the name
+    def col(x, n, y0=120, y1=320):
+        return [(x, y0 + (y1 - y0) * i / (n - 1)) for i in range(n)]
+    L1, L2, L3 = col(64, 5), col(152, 4, 145, 295), col(240, 3, 170, 270)
+    R1, R2, R3 = col(960, 3, 170, 270), col(1048, 4, 145, 295), col(1136, 5)
+    random.seed(7)
+    edges = []
+    for a, b in ((L1, L2), (L2, L3), (R1, R2), (R2, R3)):
+        for p in a:
+            for q in b:
+                edges.append((p, q))
+    s.raw('<g fill="none" stroke-linecap="round">')
+    for i, (p, q) in enumerate(edges):
+        d = f"M{p[0]},{p[1]} L{q[0]},{q[1]}"
+        s.raw(f'<path d="{d}" stroke="url(#edge)" stroke-opacity=".16" stroke-width="1.2"/>')
+        if random.random() < .45:
+            s.raw(f'<path class="sig" d="{d}" stroke="{random.choice(GRAD)}" stroke-width="2.2" '
+                  f'style="animation-delay:{random.uniform(0,3.6):.2f}s"/>')
+    s.raw('</g>')
+    for layer, c in ((L1, P["cyan"]), (L2, P["cyan"]), (L3, P["violet"]), (R1, P["violet"]), (R2, P["pink"]), (R3, P["pink"])):
+        for i, (x, y) in enumerate(layer):
+            dl = random.uniform(0, 3)
+            s.raw(f'<circle cx="{x}" cy="{y}" r="11" fill="{c}" opacity=".25" filter="url(#blur)" class="node" style="animation-delay:{dl:.2f}s"/>')
+            s.raw(f'<circle cx="{x}" cy="{y}" r="6.5" fill="{P["bg0"]}" stroke="{c}" stroke-width="2"/>'
+                  f'<circle cx="{x}" cy="{y}" r="2.6" fill="{c}" class="node" style="animation-delay:{dl:.2f}s"/>')
+    s.text(64, 352, "x · input", "JB4", 11, P["dim"], "middle")
+    s.text(1136, 352, "ŷ · output", "JB4", 11, P["dim"], "middle")
+
+    # corner chrome
+    s.text(34, 44, "SK090347", "JB7", 12, P["dim"], extra='letter-spacing="3"')
+    s.text(W - 34, 44, "[ model: sumit-kumar-ta · v2026 ]", "JB4", 12, P["dim"], "end")
+
+    # text block
+    pill = "B.TECH CSE · AI & ML · ADAMAS UNIVERSITY"
+    pw = width(pill, "JB7", 12) + 3 * len(pill) + 36
+    s.raw(f'<g class="rise" style="animation-delay:.1s"><rect x="{600-pw/2}" y="106" width="{pw}" height="30" rx="15" '
+          f'fill="#111a33" stroke="{P["border"]}"/>')
+    s.text(600, 126, pill, "JB7", 12, P["cyan"], "middle", extra='letter-spacing="3"')
+    s.raw('</g>')
+    name = "SUMIT KUMAR TA"
+    size = 60
+    while width(name, "UB8", size) > 560: size -= 1
+    s.raw('<g class="rise" style="animation-delay:.3s">')
+    s.text(600, 212, name, "UB8", size, "url(#g)", "middle")
+    s.raw('</g><g class="rise" style="animation-delay:.55s">')
+    s.text(600, 262, "I build AI-powered things — and the systems beneath them.", "SG5", 22, P["text"], "middle")
+    s.raw('</g><g class="rise" style="animation-delay:.8s">')
+    line = "neural networks · NLP · transformers · full-stack · deep tech"
+    s.text(600, 302, line, "JB4", 15, P["muted"], "middle")
+    lw = width(line, "JB4", 15)
+    s.raw(f'<rect class="blink" x="{600+lw/2+6}" y="290" width="9" height="16" fill="{P["cyan"]}"/>')
+    s.raw('</g>')
+    # status bar
+    s.raw(f'<line x1="34" y1="392" x2="{W-34}" y2="392" stroke="{P["border"]}"/>')
+    s.raw(f'<circle class="blink" cx="44" cy="413" r="4" fill="{P["green"]}"/>')
+    s.text(56, 417, "status: training", "JB4", 12, P["muted"])
+    s.text(600, 417, "kolkata, IN  ·  epochs: ∞  ·  loss: ↓  ·  curiosity: unbounded", "JB4", 12, P["muted"], "middle")
+    s.text(W - 34, 417, "loss.backward()", "JB4", 12, P["violet"], "end")
+    s.raw(f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="22" fill="none" stroke="{P["border"]}"/>')
+    s.raw('</g>')
+    save("hero.svg", s)
+
+# ------------------------------------------------------------------ section headers
+SECTIONS = [
+    ("01", "whoami", "about.svg", "# the human behind the commits"),
+    ("02", "training log", "training.svg", "# what I'm learning right now"),
+    ("03", "featured builds", "projects.svg", "# real repos, real code"),
+    ("04", "tech stack", "stack.svg", "# tools of the trade"),
+    ("05", "telemetry", "telemetry.svg", "# auto-refreshed daily by GitHub Actions"),
+    ("06", "connect", "connect.svg", "# let's build something"),
+]
+
+def header(idx, title, fname, comment):
+    W, H = 1200, 72
+    s = Svg(W, H, f"{idx} {title}")
+    s.defs.append(grad_def("g"))
+    s.css.append(".sig{stroke-dasharray:40 2000;animation:flow 4s linear infinite}"
+                 "@keyframes flow{from{stroke-dashoffset:2040}to{stroke-dashoffset:0}}")
+    s.text(4, 46, idx, "UB8", 34, "url(#g)")
+    x = 4 + width(idx, "UB8", 34) + 18
+    s.text(x, 44, title.upper(), "UB5", 22, P["text"], extra='letter-spacing="1"')
+    x2 = x + width(title.upper(), "UB5", 22) + len(title) + 20
+    s.text(x2, 43, comment, "JB4", 13, P["dim"])
+    x3 = x2 + width(comment, "JB4", 13) + 20
+    s.defs.append(f'<linearGradient id="ln" gradientUnits="userSpaceOnUse" x1="{x3}" x2="{W}"><stop offset="0" stop-color="{P["violet"]}" stop-opacity=".9"/>'
+                  f'<stop offset="1" stop-color="{P["violet"]}" stop-opacity="0"/></linearGradient>')
+    s.raw(f'<line x1="{x3}" y1="38" x2="{W-4}" y2="38" stroke="url(#ln)" stroke-width="1.5"/>')
+    s.raw(f'<line class="sig" x1="{x3}" y1="38" x2="{W-4}" y2="38" stroke="{P["cyan"]}" stroke-width="2"/>')
+    s.raw(f'<circle cx="{x3}" cy="38" r="3.5" fill="{P["cyan"]}"/>')
+    save("h-" + fname, s)
+
+# ------------------------------------------------------------------ project cards
+PROJECTS = [
+    ("gradtape", "NEURAL NETS", P["violet"], "Reverse-mode autodiff on a scalar tape plus a tiny MLP that learns XOR — backprop from first principles, checked with finite differences.", ["TypeScript", "autodiff", "MLP"], True),
+    ("alignx", "BIOINFORMATICS", P["green"], "Smith–Waterman local alignment: a C++17 engine and a Java reference that share one CLI contract, with Python tests that make them agree.", ["C++17", "Java", "Python"], True),
+    ("CampusOS-Adamas", "FULL-STACK", P["cyan"], "Campus app for Adamas University — map, timetable, people and clubs. Search → understand → navigate → act.", ["Next.js", "Prisma", "OSM"], True),
+    ("satforge", "SOLVERS", P["amber"], "CDCL SAT solver with unit propagation and 1-UIP clause learning, a test harness and a web playground.", ["C++", "Python", "TypeScript"], True),
+    ("raft-lab", "DISTRIBUTED", P["pink"], "Raft leader election, log replication and majority commit in an interactive simulator with fault injection.", ["TypeScript", "consensus"], True),
+    ("lumen-kv", "STORAGE", P["cyan"], "LSM-tree key-value store from scratch — memtable, WAL, SSTables, compaction and Bloom filters.", ["TypeScript", "databases"], True),
+    ("photon", "GRAPHICS", P["amber"], "Progressive Monte Carlo path tracer in the browser — Cornell box, BVH acceleration, PBR materials.", ["TypeScript", "Canvas"], True),
+    ("portfolio", "WEBGL", P["violet"], "3D interactive portfolio with a path-traced WebGL black-hole hero, scroll motion and a projects grid.", ["Next.js", "WebGL", "Tailwind"], True),
+]
+
+def card(name, kind, accent, desc, tags, live):
+    W, H = 590, 200
+    s = Svg(W, H, f"{name}: {desc}")
+    s.defs.append(f'<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity=".9"/>'
+                  f'<stop offset=".45" stop-color="{P["border"]}"/><stop offset="1" stop-color="{P["border"]}"/></linearGradient>')
+    s.defs.append(f'<radialGradient id="gl" cx="0" cy="0" r="1"><stop offset="0" stop-color="{accent}" stop-opacity=".18"/>'
+                  f'<stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient>')
+    s.css.append(".pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.25}}")
+    s.raw(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{P["panel"]}" stroke="url(#b)" stroke-width="1.5"/>')
+    s.raw(f'<rect x="1" y="1" width="{W/1.4}" height="{H/1.2}" rx="16" fill="url(#gl)"/>')
+    s.raw(f'<circle class="pulse" cx="30" cy="34" r="4.5" fill="{accent}"/>')
+    s.text(44, 38, kind, "JB7", 11, accent, extra='letter-spacing="2.5"')
+    s.text(W - 26, 38, "↗ live demo" if live else "↗ repo", "JB4", 11, P["muted"], "end")
+    s.text(26, 76, name, "UB5", 21, P["text"])
+    for i, ln in enumerate(wrap(desc, "SG5", 15, W - 52)[:3]):
+        s.text(26, 106 + i * 21, ln, "SG5", 15, P["muted"])
+    x = 26
+    for t in tags:
+        tw = width(t, "JB4", 11) + 20
+        s.raw(f'<rect x="{x}" y="{H-38}" width="{tw}" height="22" rx="11" fill="#141c36" stroke="{P["border"]}"/>')
+        s.text(x + tw / 2, H - 23, t, "JB4", 11, P["text"], "middle")
+        x += tw + 8
+    save(f"card-{name}.svg", s)
+
+# ------------------------------------------------------------------ training log
+TRAIN = [  # (topic, progress 0..1 (visual only), status)
+    ("python · numpy · scikit-learn", 1.0, "✓ converged"),
+    ("neural nets from scratch · gradtape", 1.0, "✓ converged"),
+    ("pytorch · deep learning", .7, "▸ training"),
+    ("transformers · hugging face · NLP", .55, "▸ training"),
+    ("BioBERT · biomedical NER", .35, "▸ training"),
+    ("gradio demos · docker · shipping ML", .3, "▸ training"),
+    ("rust · systems for ML", .15, "◦ warming up"),
+]
+
+def training():
+    W = 1200
+    top, lh = 96, 34
+    H = top + lh * len(TRAIN) + 70
+    s = Svg(W, H, "Training log: what Sumit is currently learning")
+    s.defs.append(grad_def("g"))
+    s.css.append("""
+.shine{animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-120px)}100%{transform:translateX(360px)}}
+.st{animation:st 1.6s ease-in-out infinite}@keyframes st{50%{opacity:.45}}
+.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+""")
+    s.raw(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{P["bg1"]}" stroke="{P["border"]}"/>')
+    s.raw(f'<path d="M1 17 a16 16 0 0 1 16 -16 H{W-17} a16 16 0 0 1 16 16 V40 H1z" fill="#0F1630"/>')
+    for i, c in enumerate(["#FF5F57", "#FEBC2E", "#28C840"]):
+        s.raw(f'<circle cx="{26+i*20}" cy="21" r="6" fill="{c}"/>')
+    s.text(W / 2, 26, "~/sumit — python train.py", "JB4", 12, P["muted"], "middle")
+    s.raw('<g class="ln" style="animation-delay:.2s">')
+    s.text(28, 72, "$", "JB7", 14, P["green"])
+    s.text(46, 72, "python train.py --model sumit --epochs ∞ --lr curiosity --batch projects", "JB4", 14, P["text"])
+    s.raw('</g>')
+    for i, (topic, prog, status) in enumerate(TRAIN):
+        y = top + 12 + i * lh
+        d = .6 + i * .35
+        col = P["green"] if prog >= 1 else (P["cyan"] if prog >= .3 else P["amber"])
+        s.raw(f'<g class="ln" style="animation-delay:{d:.2f}s">')
+        s.text(28, y, f"[epoch {i+1:02d}/∞]", "JB4", 14, P["dim"])
+        s.text(180, y, topic, "JB4", 14, P["text"])
+        bx, bw = 640, 330
+        s.raw(f'<rect x="{bx}" y="{y-11}" width="{bw}" height="12" rx="6" fill="#151d38"/>')
+        fw = bw * prog
+        s.defs.append(f'<clipPath id="c{i}"><rect x="{bx}" y="{y-11}" width="{fw:.1f}" height="12" rx="6"/></clipPath>')
+        s.raw(f'<g clip-path="url(#c{i})"><rect x="{bx}" y="{y-11}" width="{fw:.1f}" height="12" fill="url(#g)"/>')
+        if prog < 1:
+            s.raw(f'<rect class="shine" style="animation-delay:{i*.3:.1f}s" x="{bx}" y="{y-11}" width="60" height="12" fill="#fff" opacity=".35"/>')
+        s.raw('</g>')
+        s.text(995, y, status, "JB4", 14, col, cls="" if prog >= 1 else "st")
+        s.raw('</g>')
+    y = top + 12 + len(TRAIN) * lh + 14
+    d = .6 + len(TRAIN) * .35 + .2
+    s.raw(f'<g class="ln" style="animation-delay:{d:.2f}s">')
+    s.text(28, y, ">", "JB7", 14, P["violet"])
+    msg = "val_loss ↓ · overfitting to curiosity · next checkpoint: shipping AI products"
+    s.text(46, y, msg, "JB4", 14, P["muted"])
+    s.raw(f'<rect class="blink" x="{46+width(msg,"JB4",14)+6}" y="{y-13}" width="9" height="16" fill="{P["cyan"]}"/>')
+    s.raw('</g>')
+    save("training-log.svg", s)
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    hero()
+    for sec in SECTIONS: header(*sec)
+    for p in PROJECTS: card(*p)
+    training()
