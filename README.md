@@ -48,39 +48,6 @@
   </picture>
 </p>
 
-<details>
-<summary><b>Developer Profile</b> — <code>profile.yaml</code></summary>
-<br />
-
-```yaml
-name: Sumit Kumar Ta
-role: AI/ML Engineer
-location: Kolkata, India
-
-focus_areas:
-  - Natural Language Processing
-  - Deep Learning & Neural Networks
-  - Transformer Models (Hugging Face, BioBERT)
-  - Full-Stack AI Applications
-
-core_stack:
-  ml: [PyTorch, Hugging Face Transformers, scikit-learn, NumPy]
-  product: [React, JavaScript, Gradio, MongoDB, Docker]
-  languages: [Python, C, C++, Rust, Java, JavaScript]
-
-currently:
-  - Fine-tuning BioBERT for biomedical named-entity recognition
-  - Implementing transformer architectures from scratch in PyTorch
-  - Shipping models as interactive Gradio and React applications
-
-open_to:
-  - AI/ML engineering roles and internships
-  - Research collaborations
-  - Open-source contributions
-```
-
-</details>
-
 <br />
 
 <p align="left">
